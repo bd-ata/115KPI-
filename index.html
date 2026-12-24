@@ -8,10 +8,10 @@
     <!-- 網頁分頁小標圖示 (Favicon：淡粉紫夢幻漸層學士帽) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='55%25' stop-color='%23c084fc'/%3E%3Cstop offset='100%25' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14L10 24l22 10 22-10-22-10z' fill='%23ffffff'/%3E%3Cpath d='M18 30v11c0 4 6.3 8 14 8s14-4 14-8V30l-14 6.5L18 30z' fill='%23fce7f3'/%3E%3Ccircle cx='51' cy='38' r='3.5' fill='%23ffffff'/%3E%3Crect x='49.8' y='24' width='2.4' height='14' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
 
-    <!-- 引入正宗粉圓體 (Huninn) + 首頁主標字體 (Rampart One) + 圓體備援 -->
+    <!-- 引入正宗粉圓體 (Huninn) + 首頁主標 (Rampart One) + 區塊標題 (Hachi Maru Pop) + 圓體備援 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Rampart+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Huninn&family=Rampart+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 
     <!-- SheetJS：備援支援讀取同資料夾 NEW.xls / NEW.xlsx -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -25,6 +25,7 @@
                     fontFamily: {
                         sans: ['"Huninn"', '"jf-openhuninn-2.1"', '"jf-openhuninn-2.0"', '"Zen Maru Gothic"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
                         rampart: ['"Rampart One"', '"Huninn"', '"Zen Maru Gothic"', 'sans-serif'],
+                        hachi: ['"Hachi Maru Pop"', '"Huninn"', '"Zen Maru Gothic"', 'sans-serif'],
                     }
                 }
             }
@@ -39,6 +40,9 @@
         }
         .font-rampart {
             font-family: "Rampart One", "Huninn", "Zen Maru Gothic", sans-serif;
+        }
+        .font-hachi {
+            font-family: "Hachi Maru Pop", "Huninn", "Zen Maru Gothic", sans-serif;
         }
         .progress-bar-fill {
             transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -114,6 +118,9 @@
                 <a href="#guides" class="px-3 py-1.5 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300 whitespace-nowrap transition">
                     📖 操作教學
                 </a>
+                <a href="#security-training" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 whitespace-nowrap transition">
+                    🛡️ 資安研習
+                </a>
                 <button type="button" class="check-status-trigger ml-1 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white shadow-sm whitespace-nowrap transition cursor-pointer">
                     🔍 查我缺哪門
                 </button>
@@ -150,7 +157,7 @@
                     115 學年度 數位學習 KPI 宣導專區
                 </h1>
                 <p class="text-purple-950/80 text-base sm:text-lg max-w-3xl leading-relaxed mb-7">
-                    老師您好！這裡幫大家整理好本學年數位學習研習進度、個人缺課安全查詢、線上修課與證書上傳入口，一起輕鬆達標 ✨
+                    老師您好！本網站整理115學年數位學習研習進度，提供個人進度查詢、線上修課與證書上傳入口，歡迎使用，一起為北大達標 ✨
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3.5">
@@ -233,15 +240,15 @@
             <!-- 區塊標頭橫幅（藍綠色主題） -->
             <div class="bg-teal-100/90 rounded-3xl border-2 border-teal-300 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="flex items-start gap-3.5">
-                    <span class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">01</span>
+                    <span class="font-hachi w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">01</span>
                     <div>
                         <div class="inline-flex flex-wrap items-center gap-2 text-xs font-bold text-teal-800 mb-1">
                             <span class="bg-white/80 px-3 py-0.5 rounded-full border border-teal-200">📊 區塊一｜全校達成進度</span>
                             <span id="data-source-badge" class="hidden px-2.5 py-0.5 rounded-full bg-teal-600 text-white">✓ 已即時同步雲端試算表</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-teal-950">115 學年度教師研習 KPI 達成進度</h2>
+                        <h2 class="font-hachi text-2xl sm:text-3xl font-bold text-teal-950">115 學年度教師研習 KPI 達成進度</h2>
                         <p class="text-teal-900/80 text-sm mt-1 leading-relaxed">
-                            數據更新：<strong id="stats-updated-date" class="text-teal-700">2026-12-24</strong>（全校編制教師 <strong id="stats-teacher-count" class="text-teal-950">67</strong> 人，僅呈現全校百分比；卡片顏色深淺代表推進優先度）。
+                            數據更新：<strong id="stats-updated-date" class="text-teal-700">2026-12-24</strong>（僅呈現全校百分比；卡片顏色深淺代表推進優先度）。
                         </p>
                     </div>
                 </div>
@@ -326,13 +333,13 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <!-- 區塊標頭橫幅（藍色主題） -->
             <div class="bg-sky-100/90 rounded-3xl border-2 border-sky-300 p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
-                <span class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">02</span>
+                <span class="font-hachi w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">02</span>
                 <div>
                     <div class="inline-block text-xs font-bold text-sky-800 bg-white/80 px-3 py-0.5 rounded-full border border-sky-200 mb-1">
                         🎓 區塊二｜一站式修課與交證明
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-sky-950">研習課程直達連結 ＆ 證書上傳專區</h2>
-                    <p class="text-sky-900/80 text-sm mt-1">全部課程統一以深淺藍色區分優先度：左側按鈕「去上課／看公告」，右側實心按鈕「上傳證書」（系統會自動預選對應類別與您的姓名）。</p>
+                    <h2 class="font-hachi text-2xl sm:text-3xl font-bold text-sky-950">研習課程直達連結 ＆ 證書上傳專區</h2>
+                    <p class="text-sky-900/80 text-sm mt-1">左側按鈕「去上課／看公告」，右側實心按鈕「上傳證書」（系統會自動預選對應類別與您的姓名）。</p>
                 </div>
             </div>
 
@@ -505,12 +512,12 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <!-- 區塊標頭橫幅（香芋紫主題） -->
             <div class="bg-violet-100/90 rounded-3xl border-2 border-violet-300 p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
-                <span class="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">03</span>
+                <span class="font-hachi w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">03</span>
                 <div>
                     <div class="inline-block text-xs font-bold text-violet-800 bg-white/80 px-3 py-0.5 rounded-full border border-violet-200 mb-1">
                         📖 區塊三｜圖文對照與操作說明
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-violet-950">研習認列名稱對照 ＆ 磨課師操作教學</h2>
+                    <h2 class="font-hachi text-2xl sm:text-3xl font-bold text-violet-950">研習認列名稱對照 ＆ 磨課師操作教學</h2>
                     <p class="text-violet-900/80 text-sm mt-1">點擊每一項標題即可展開或收合詳細說明。</p>
                 </div>
             </div>
@@ -619,12 +626,110 @@
         </div>
     </section>
 
+    <!-- ================================================================ -->
+    <!-- 區塊四（溫暖奶油杏橘滿版區塊，對應上方「🛡️ 資安研習」杏橘按鈕）    -->
+    <!-- ================================================================ -->
+    <section id="security-training" class="scroll-mt-16 bg-amber-50 border-t-4 border-amber-300 py-12 sm:py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- 區塊標頭橫幅（杏橘主題 + Hachi Maru Pop 標題） -->
+            <div class="bg-amber-100/90 rounded-3xl border-2 border-amber-300 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <span class="font-hachi w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">04</span>
+                    <div>
+                        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-bold text-amber-900 mb-1">
+                            <span class="bg-white/85 px-3 py-0.5 rounded-full border border-amber-200">🛡️ 區塊四｜法定必辦資安訓練</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white">全校同仁每學年 3 小時</span>
+                        </div>
+                        <h2 class="font-hachi text-2xl sm:text-3xl font-bold text-amber-950">115 學年度資通安全線上研習專區</h2>
+                        <p class="text-amber-900/85 text-sm mt-1 leading-relaxed">
+                            依《資通安全管理法》規定，本校屬 D 級機關，全校服務同仁每學年度須完成 <strong>3 小時以上</strong>一般資通安全教育訓練（研習日期須在 <strong>115/08/01 ～ 116/07/31</strong>）。
+                        </p>
+                    </div>
+                </div>
+                <div class="shrink-0">
+                    <button type="button" data-upload-category="SECURITY"
+                       class="upload-trigger inline-flex items-center gap-2 px-5 py-3 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-sm sm:text-base font-bold shadow-md transition cursor-pointer">
+                        <span>📤 上傳資安 3 小時證明</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 兩大推薦修課平台卡片（統一杏橘同色系深淺） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 平台 1：教育部磨課師 -->
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">平台一</span>
+                            <h3 class="font-bold text-amber-950 text-lg">教育部磨課師+ 平臺</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            使用<strong>教育雲端帳號／縣市帳號（新北 OpenID）</strong>登入 → 點選<strong>「資訊工程」</strong>→ 搜尋<strong>「資通安全」</strong>主題。
+                        </p>
+                        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950">
+                            <div class="font-bold mb-1">✨ 推薦課程參考：</div>
+                            <div>• [資通安全] 數位之盾：資安應用實務</div>
+                        </div>
+                    </div>
+                    <a href="https://moocs.moe.edu.tw/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border-2 border-amber-300 text-sm font-bold transition">
+                        <span>🎓 前往教育部磨課師平臺</span>
+                    </a>
+                </div>
+
+                <!-- 平台 2：e 等公務園+ -->
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white">平台二</span>
+                            <h3 class="font-bold text-amber-950 text-lg">e 等公務園+ 學習平臺</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            使用我的 e 政府帳號登入 → 主類別選<strong>「機關業務知能訓練」</strong>→ 次分類選<strong>「資訊安全與管理 ＞ 資通安全」</strong>。
+                        </p>
+                        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950 space-y-1">
+                            <div class="font-bold">✨ 推薦課程參考：</div>
+                            <div>• 【資安通識】個資保護實戰：真實故事教你防範</div>
+                            <div>• 【資安通識】資訊安全入門：守護你的數位生活</div>
+                            <div>• 智慧財產局 115 年度個人資料保護教育訓練</div>
+                        </div>
+                    </div>
+                    <a href="https://elearn.hrd.gov.tw/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border-2 border-amber-300 text-sm font-bold transition">
+                        <span>💻 前往 e 等公務園+ 平臺</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 底部快速操作列 -->
+            <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-sm text-amber-950 text-center sm:text-left">
+                    <strong>想知道自己資安 3 小時有沒有交過了嗎？</strong> 登入學校帳號即可與數位學習 KPI 一起查看！
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                    <a href="https://www.bdes.ntpc.edu.tw/p/405-1000-8999,c102.php" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-amber-50 text-amber-900 border-2 border-amber-300 text-sm font-bold transition">
+                        <span>📖 查看校網完整說明</span>
+                    </a>
+                    <button type="button" class="check-status-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-sm font-bold transition cursor-pointer">
+                        <span>🔍 查我是否已繳交</span>
+                    </button>
+                    <button type="button" data-upload-category="SECURITY"
+                       class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                        <span>📤 上傳資安證明</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 頁尾 Footer（含分機 #814 與 8 位數補零網站計數器） -->
     <footer class="bg-gradient-to-r from-purple-950 via-slate-900 to-purple-950 text-purple-100">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-5">
             <div class="text-center sm:text-left text-sm space-y-1.5">
                 <p class="text-white font-bold text-base">🏫 新北市三峽區北大國民小學｜教務處資訊組（分機 #814）</p>
-                <p class="text-purple-200/80 text-xs sm:text-sm">依據：新北市政府教育局 115 年 8 月 20 日 新北教研資字第 1151633785 號函</p>
+                <p class="text-pink-200/90 text-xs sm:text-sm">📧 聯絡信箱：<a href="mailto:ata@apps.ntpc.edu.tw" class="underline hover:text-white">ata@apps.ntpc.edu.tw</a></p>
+                <p class="text-purple-200/75 text-xs">依據：新北市政府教育局 115 年 8 月 20 日 新北教研資字第 1151633785 號函</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <!-- 8 位數補零網站瀏覽計數器：000000XX 人次 -->
