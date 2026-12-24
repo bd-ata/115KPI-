@@ -4,17 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>新北市三峽區北大國小｜115 學年度數位學習 KPI 宣導專區</title>
-    <!-- 引入溫暖圓圓字體：Zen Maru Gothic（支援繁體中文圓體風格） -->
+
+    <!-- 網頁分頁小標圖示 (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fb923c'/%3E%3Cstop offset='55%25' stop-color='%23fb7185'/%3E%3Cstop offset='100%25' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14L10 24l22 10 22-10-22-10z' fill='%23ffffff'/%3E%3Cpath d='M18 30v11c0 4 6.3 8 14 8s14-4 14-8V30l-14 6.5L18 30z' fill='%23fef3c7'/%3E%3Ccircle cx='51' cy='38' r='3.5' fill='%23ffffff'/%3E%3Crect x='49.8' y='24' width='2.4' height='14' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <!-- 引入正宗粉圓體 (Google Fonts 官方託管 Huninn) + 圓體備援 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- SheetJS：支援自動讀取同資料夾 NEW.xls / NEW.xlsx 更新全校進度（免改程式碼） -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Zen Maru Gothic"', '"jf-openhuninn-2.0"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
+                        sans: ['"Huninn"', '"jf-openhuninn-2.1"', '"jf-openhuninn-2.0"', '"Zen Maru Gothic"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
                     }
                 }
             }
@@ -25,8 +34,7 @@
             scroll-behavior: smooth;
         }
         body {
-            background: linear-gradient(155deg, #fff9f2 0%, #fff1f2 45%, #fefce8 100%);
-            background-attachment: fixed;
+            font-family: "Huninn", "jf-openhuninn-2.1", "jf-openhuninn-2.0", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif;
         }
         .progress-bar-fill {
             transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -40,10 +48,6 @@
         .accordion-content.open {
             max-height: 1800px;
             opacity: 1;
-        }
-        .cute-card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(8px);
         }
         @media print {
             body {
@@ -62,34 +66,36 @@
         }
     </style>
 </head>
-<body class="text-stone-700 font-sans text-[15px] sm:text-base antialiased selection:bg-amber-200 selection:text-amber-950 min-h-screen">
+<body class="bg-amber-50/40 text-stone-700 font-sans text-[15px] sm:text-base antialiased selection:bg-amber-200 selection:text-amber-950 min-h-screen">
 
     <!-- 頂部圓潤導覽列 -->
-    <nav class="no-print sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <nav class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-orange-100 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <a href="#top" class="flex items-center gap-2.5 font-black text-stone-800 text-base sm:text-lg shrink-0">
-                <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-400 via-rose-400 to-amber-400 text-white inline-flex items-center justify-center text-sm font-black shadow-sm">北大</span>
+            <a href="#top" class="flex items-center gap-2.5 font-bold text-stone-800 text-base sm:text-lg shrink-0">
+                <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-400 via-rose-400 to-amber-400 text-white inline-flex items-center justify-center text-sm font-bold shadow-sm">北大</span>
                 <span>數位學習 KPI</span>
             </a>
             <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto text-sm font-bold text-stone-600 py-1">
-                <a href="#quick-guide" class="px-3 py-1.5 rounded-full hover:bg-orange-50 hover:text-orange-600 whitespace-nowrap transition">3 步驟看懂</a>
-                <a href="#kpi-dashboard" class="px-3 py-1.5 rounded-full hover:bg-orange-50 hover:text-orange-600 whitespace-nowrap transition">全校進度</a>
-                <a href="#courses-upload" class="px-3 py-1.5 rounded-full hover:bg-orange-50 hover:text-orange-600 whitespace-nowrap transition">課程＆上傳</a>
-                <a href="#school-kpi" class="px-3 py-1.5 rounded-full hover:bg-orange-50 hover:text-orange-600 whitespace-nowrap transition">教學指標</a>
-                <a href="#guides" class="px-3 py-1.5 rounded-full hover:bg-orange-50 hover:text-orange-600 whitespace-nowrap transition">操作教學</a>
-                <button type="button" data-upload-category="" class="upload-trigger ml-1 px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white font-bold whitespace-nowrap shadow-sm transition cursor-pointer">
+                <a href="#quick-guide" class="px-3 py-1.5 rounded-full hover:bg-amber-100 hover:text-amber-800 whitespace-nowrap transition">💡 3 步驟</a>
+                <a href="#kpi-dashboard" class="px-3 py-1.5 rounded-full hover:bg-rose-100 hover:text-rose-700 whitespace-nowrap transition">📊 全校進度</a>
+                <a href="#courses-upload" class="px-3 py-1.5 rounded-full hover:bg-teal-100 hover:text-teal-700 whitespace-nowrap transition">🎓 課程＆上傳</a>
+                <a href="#guides" class="px-3 py-1.5 rounded-full hover:bg-violet-100 hover:text-violet-700 whitespace-nowrap transition">📖 操作教學</a>
+                <button type="button" class="check-status-trigger ml-1 px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold whitespace-nowrap transition cursor-pointer">
+                    🔍 查我缺哪門
+                </button>
+                <button type="button" data-upload-category="" class="upload-trigger px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white font-bold whitespace-nowrap shadow-sm transition cursor-pointer">
                     📤 上傳證書
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- 頁首溫暖漸層 Hero Banner -->
+    <!-- ================================================================ -->
+    <!-- 頁首 Hero：暖陽橘粉漸層                                           -->
+    <!-- ================================================================ -->
     <header id="top" class="relative overflow-hidden bg-gradient-to-br from-orange-400 via-rose-400 to-amber-400 text-white">
-        <!-- 柔和裝飾泡泡 -->
-        <div class="absolute -top-24 -right-20 w-80 h-80 bg-yellow-200/30 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-pink-200/30 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-12 right-1/4 w-24 h-24 bg-white/15 rounded-full blur-xl pointer-events-none"></div>
+        <div class="absolute -top-24 -right-20 w-80 h-80 bg-yellow-200/35 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-pink-200/35 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-16 relative z-10">
             <div class="flex flex-wrap items-center gap-2 mb-4">
@@ -97,107 +103,119 @@
                     🏫 新北市三峽區北大國民小學｜教務處資訊組
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-950/20 border border-white/30 text-amber-50 text-xs sm:text-sm font-bold">
-                    📅 115 年 6 月 1 日 ～ 116 年 7 月 31 日
+                    📅 計畫期程：115/6/1 ～ 116/7/31
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-rose-600 text-xs sm:text-sm font-bold shadow-sm">
+                    🕒 數據更新：<span id="hero-updated-date">2026-12-23</span>
                 </span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-wide leading-tight drop-shadow-sm mb-3">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide leading-tight drop-shadow-sm mb-3">
                 115 學年度 數位學習 KPI 宣導專區 ✨
             </h1>
-            <p class="text-white/95 text-base sm:text-lg max-w-3xl leading-relaxed font-medium mb-7">
-                老師您好！這裡幫大家整理好本學年數位學習研習目標、磨課師課程直達入口與證書上傳表單，一起輕鬆達標、快樂融入數位教學！
+            <p class="text-white/95 text-base sm:text-lg max-w-3xl leading-relaxed mb-7">
+                老師您好！這裡幫大家整理好本學年數位學習研習進度、磨課師與校網課程直達入口，以及證書上傳表單，一起輕鬆達標！
             </p>
 
-            <!-- 大顆好按的圓潤行動按鈕 -->
             <div class="no-print flex flex-wrap items-center gap-3">
-                <button type="button" data-upload-category="" class="upload-trigger inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-rose-600 hover:bg-amber-50 font-black text-sm sm:text-base shadow-lg shadow-rose-900/15 transition transform hover:-translate-y-0.5 cursor-pointer">
-                    <span>📤 立即上傳研習證明（磨課師／外縣市）</span>
+                <button type="button" class="check-status-trigger inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-orange-600 hover:bg-amber-50 font-bold text-sm sm:text-base shadow-lg shadow-rose-900/15 transition transform hover:-translate-y-0.5 cursor-pointer">
+                    <span>🔍 查詢我還缺哪一門（學校帳號登入）</span>
                 </button>
-                <a href="#courses-upload" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/20 hover:bg-white/30 border-2 border-white/60 text-white font-bold text-sm sm:text-base transition">
-                    <span>🎓 直達磨課師課程</span>
+                <button type="button" data-upload-category="" class="upload-trigger inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-600/90 hover:bg-rose-700 border-2 border-white/60 text-white font-bold text-sm sm:text-base shadow-md transition transform hover:-translate-y-0.5 cursor-pointer">
+                    <span>📤 上傳研習證明（磨課師／外縣市）</span>
+                </button>
+                <a href="#courses-upload" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/20 hover:bg-white/30 border-2 border-white/70 text-white font-bold text-sm sm:text-base transition">
+                    <span>🎓 直達修課與報名</span>
                 </a>
-                <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-amber-950/20 hover:bg-amber-950/30 border border-white/35 text-white font-bold text-sm transition cursor-pointer">
-                    <span>🖨️ 列印 / 存 PDF</span>
-                </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
-
-        <!-- ================================================================ -->
-        <!-- 區塊零：3 步驟快速看懂！（讓老師 5 秒內抓住重點）                 -->
-        <!-- ================================================================ -->
-        <section id="quick-guide" class="scroll-mt-20">
-            <div class="cute-card rounded-3xl border-2 border-orange-200/80 shadow-md shadow-orange-100/70 p-6 sm:p-7">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 text-white flex items-center justify-center text-lg shadow-sm">💡</span>
-                        <h2 class="text-xl sm:text-2xl font-black text-stone-800">3 步驟快速看懂！老師現在要做什麼？</h2>
-                    </div>
-                    <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-black">
-                        🔥 115 重點衝刺：A3（60%）＆ B5-1（40%）
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200/70 p-4 sm:p-5">
-                        <div class="flex items-center gap-2 mb-2">
-                            <span class="w-7 h-7 rounded-full bg-rose-500 text-white font-black text-sm inline-flex items-center justify-center">1</span>
-                            <h3 class="font-black text-stone-800 text-base">確認自己還缺哪一門</h3>
-                        </div>
-                        <p class="text-sm text-stone-600 leading-relaxed">
-                            本學年重點推進 <strong class="text-rose-600">A3 數位素養</strong> 與 <strong class="text-orange-600">B5-1 生成式 AI</strong>；新進老師另須完成 <strong>A1、A2、新北必修</strong>。
-                        </p>
-                    </div>
-
-                    <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200/70 p-4 sm:p-5">
-                        <div class="flex items-center gap-2 mb-2">
-                            <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-sm inline-flex items-center justify-center">2</span>
-                            <h3 class="font-black text-stone-800 text-base">點下方連結線上修課</h3>
-                        </div>
-                        <p class="text-sm text-stone-600 leading-relaxed">
-                            直接點本頁「<a href="#courses-upload" class="text-amber-700 underline font-bold">去上課</a>」按鈕直達磨課師或新北影音網，請記得用 <strong>新北市 OpenID</strong> 登入！
-                        </p>
-                    </div>
-
-                    <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70 p-4 sm:p-5">
-                        <div class="flex items-center gap-2 mb-2">
-                            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white font-black text-sm inline-flex items-center justify-center">3</span>
-                            <h3 class="font-black text-stone-800 text-base">完課後依來源交證明</h3>
-                        </div>
-                        <p class="text-sm text-stone-600 leading-relaxed">
-                            <strong class="text-emerald-700">新北辦理：免上傳</strong>（自動匯入）；<strong class="text-rose-600">磨課師／外縣市</strong>：下載證明 PDF 後點本頁「上傳證書」即可！
-                        </p>
+    <!-- ================================================================ -->
+    <!-- 導引色帶（奶油暖黃滿版區塊）：3 步驟快速看懂！                      -->
+    <!-- ================================================================ -->
+    <section id="quick-guide" class="scroll-mt-16 bg-gradient-to-b from-amber-50 via-yellow-50/80 to-amber-100/50 border-b-4 border-amber-200/80 py-10 sm:py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 text-white flex items-center justify-center text-xl shadow-md">💡</span>
+                    <div>
+                        <div class="text-xs font-bold text-amber-700 tracking-wider">QUICK START</div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800">3 步驟快速看懂！老師現在要做什麼？</h2>
                     </div>
                 </div>
+                <span class="px-4 py-1.5 rounded-full bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm self-start sm:self-auto">
+                    🔥 115 重點衝刺：A3（60%）＆ B5-1（40%）
+                </span>
             </div>
-        </section>
 
-        <!-- ================================================================ -->
-        <!-- 區塊一：全校 KPI 達成進度儀表板 + 個人自我檢核 + 115–118 年目標表 -->
-        <!-- ================================================================ -->
-        <section id="kpi-dashboard" class="space-y-6 scroll-mt-20">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 font-black text-xs sm:text-sm mb-2">
-                        <span>📊 區塊一</span>
-                        <span>北大國小即時進度</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rose-500 text-white font-bold text-sm inline-flex items-center justify-center shadow-sm">1</span>
+                            <h3 class="font-bold text-stone-800 text-lg">確認自己還缺哪一門</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            用學校帳號 <code class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 font-bold text-xs">@apps.ntpc.edu.tw</code> 一鍵查詢本人紀錄（僅限本人檢視、兼顧資安！）。
+                        </p>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-stone-800">115 學年度教師研習 KPI 達成進度</h2>
-                    <p class="text-stone-500 text-sm mt-1.5 leading-relaxed">
-                        統計基準：<strong id="stats-updated-date" class="text-stone-700"></strong>（全校編制教師 <strong id="stats-teacher-count" class="text-stone-700"></strong> 人，僅呈現全校百分比，不顯示個人名單）。<br class="hidden sm:inline">
-                        點選卡片左上角小方框可做<strong>個人完成紀錄</strong>（僅儲存在您的電腦／手機）。
+                    <button type="button" class="check-status-trigger no-print w-full py-2 px-4 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                        🔍 立即查詢我還缺哪一門
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm inline-flex items-center justify-center shadow-sm">2</span>
+                        <h3 class="font-bold text-stone-800 text-lg">點連結修課或報名</h3>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        A1、A2、A3、B5-1、邁向 2030 皆可直達 <strong>教育部磨課師</strong> 線上修課（請用 OpenID 登入）；<strong>B3</strong> 請看校網公告報名。
                     </p>
                 </div>
 
-                <!-- 可愛個人自我檢核小卡 -->
-                <div class="cute-card rounded-3xl border-2 border-amber-200 shadow-sm px-5 py-3.5 flex items-center justify-between sm:justify-start gap-4 shrink-0">
-                    <div>
-                        <div class="text-xs text-stone-500 font-bold">🌱 我的自我檢核進度</div>
-                        <div class="text-lg font-black text-orange-600" id="personal-progress-text">已完成 0 / 6 項</div>
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <span class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold text-sm inline-flex items-center justify-center shadow-sm">3</span>
+                        <h3 class="font-bold text-stone-800 text-lg">完課後依來源交證明</h3>
                     </div>
-                    <button type="button" id="reset-progress-btn" class="no-print text-xs px-3.5 py-1.5 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold transition cursor-pointer">
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        <strong class="text-emerald-700">新北辦理：免上傳</strong>（自動入帳）；<strong class="text-rose-600">磨課師／外縣市</strong>（含邁向 2030）：下載學習證明 PDF 後點本頁「上傳證書」即可！
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 區塊一（櫻花暖粉滿版區塊）：全校 KPI 達成進度 + 115–118 目標表     -->
+    <!-- ================================================================ -->
+    <section id="kpi-dashboard" class="scroll-mt-16 bg-gradient-to-b from-rose-50 via-pink-50/70 to-rose-100/50 border-b-4 border-rose-200/80 py-12 sm:py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+            <!-- 醒目區塊大標頭 -->
+            <div class="bg-white rounded-3xl border-2 border-rose-200 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0">01</span>
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-rose-600 bg-rose-50 px-3 py-0.5 rounded-full mb-1">
+                            <span>📊 區塊一｜北大國小即時進度</span>
+                            <span id="data-source-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ 已自動同步 NEW 檔案</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800">115 學年度教師研習 KPI 達成進度</h2>
+                        <p class="text-stone-500 text-sm mt-1 leading-relaxed">
+                            數據更新日期：<strong id="stats-updated-date" class="text-rose-600">2026-12-23</strong>（全校編制教師 <strong id="stats-teacher-count" class="text-stone-800">67</strong> 人，僅呈現全校百分比）。勾選左上角方框可記錄個人進度（僅存於本機）。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 個人自我檢核計數 -->
+                <div class="rounded-2xl bg-rose-50/90 border border-rose-200 px-4 py-3 flex items-center justify-between sm:justify-start gap-4 shrink-0">
+                    <div>
+                        <div class="text-xs text-rose-700 font-bold">🌱 我的本機檢核</div>
+                        <div class="text-lg font-bold text-rose-600" id="personal-progress-text">已完成 0 / 6 項</div>
+                    </div>
+                    <button type="button" id="reset-progress-btn" class="no-print text-xs px-3.5 py-1.5 rounded-full bg-white hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition cursor-pointer">
                         重置
                     </button>
                 </div>
@@ -209,52 +227,52 @@
             </div>
 
             <!-- 115–118 年教育部累計目標比例表 -->
-            <div class="cute-card rounded-3xl border-2 border-rose-200/70 shadow-md shadow-rose-100/50 overflow-hidden print-break-inside">
-                <div class="px-6 py-4 bg-gradient-to-r from-orange-50 via-rose-50 to-amber-50 border-b border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="bg-white rounded-3xl border-2 border-rose-200 shadow-md overflow-hidden print-break-inside">
+                <div class="px-6 py-4 bg-gradient-to-r from-rose-100/80 via-pink-50 to-orange-50 border-b border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h3 class="font-black text-stone-800 text-lg">🎯 115–118 年教育部研習 KPI 累計目標表</h3>
+                        <h3 class="font-bold text-stone-800 text-lg">🎯 115–118 年教育部研習 KPI 累計目標表</h3>
                         <p class="text-xs sm:text-sm text-stone-500 mt-0.5">118 年前全校教師皆須完成 A3 數位素養與 B5-1 生成式 AI 工作坊</p>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-rose-700 bg-white border border-rose-200 px-3.5 py-1 rounded-full shadow-sm self-start sm:self-auto">
+                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-rose-700 bg-white border border-rose-200 px-3.5 py-1 rounded-full shadow-sm self-start sm:self-auto">
                         ⭐ 粉紅列＝今年（115 年）目標
                     </span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm sm:text-base text-center">
                         <thead>
-                            <tr class="bg-amber-50/70 text-stone-700 font-black border-b border-orange-100">
+                            <tr class="bg-rose-50/70 text-stone-700 font-bold border-b border-rose-100">
                                 <th class="py-3.5 px-5 text-left">年度／累計執行率</th>
                                 <th class="py-3.5 px-4">A3 數位素養</th>
                                 <th class="py-3.5 px-4">B5-1 生成式 AI</th>
                                 <th class="py-3.5 px-4">B3 教學指引培力</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-orange-100/70">
-                            <tr class="bg-amber-50/50 font-bold text-amber-900">
-                                <td class="py-3.5 px-5 text-left">🏫 北大國小目前現況（<span class="stats-date-short"></span>）</td>
-                                <td class="py-3.5 px-4 font-black text-lg" id="table-cur-a3">15%</td>
-                                <td class="py-3.5 px-4 font-black text-lg" id="table-cur-b51">15%</td>
-                                <td class="py-3.5 px-4 font-black text-lg" id="table-cur-b3">2%</td>
+                        <tbody class="divide-y divide-rose-100/70">
+                            <tr class="bg-amber-50/70 font-bold text-amber-900">
+                                <td class="py-3.5 px-5 text-left">🏫 北大國小目前現況（<span class="stats-date-short">2026-12-23</span>）</td>
+                                <td class="py-3.5 px-4 font-bold text-lg" id="table-cur-a3">15%</td>
+                                <td class="py-3.5 px-4 font-bold text-lg" id="table-cur-b51">15%</td>
+                                <td class="py-3.5 px-4 font-bold text-lg" id="table-cur-b3">2%</td>
                             </tr>
-                            <tr class="bg-gradient-to-r from-rose-100/80 via-rose-50 to-orange-100/70 text-rose-700 font-black">
+                            <tr class="bg-gradient-to-r from-rose-100 via-rose-50 to-pink-100/70 text-rose-700 font-bold">
                                 <td class="py-3.5 px-5 text-left">🔥 115 年目標（本學年度）</td>
                                 <td class="py-3.5 px-4 text-xl">60%</td>
                                 <td class="py-3.5 px-4 text-xl">40%</td>
                                 <td class="py-3.5 px-4 text-xl">5%</td>
                             </tr>
-                            <tr class="text-stone-600 font-medium">
+                            <tr class="text-stone-600">
                                 <td class="py-3 px-5 text-left">116 年目標</td>
                                 <td class="py-3 px-4">75%</td>
                                 <td class="py-3 px-4">60%</td>
                                 <td class="py-3 px-4">15%</td>
                             </tr>
-                            <tr class="text-stone-600 font-medium">
+                            <tr class="text-stone-600">
                                 <td class="py-3 px-5 text-left">117 年目標</td>
                                 <td class="py-3 px-4">90%</td>
                                 <td class="py-3 px-4">80%</td>
                                 <td class="py-3 px-4">27%</td>
                             </tr>
-                            <tr class="text-stone-800 font-black bg-orange-50/40">
+                            <tr class="text-stone-800 font-bold bg-stone-50">
                                 <td class="py-3 px-5 text-left">🏁 118 年最終目標</td>
                                 <td class="py-3 px-4">100%</td>
                                 <td class="py-3 px-4">100%</td>
@@ -264,153 +282,158 @@
                     </table>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ================================================================ -->
-        <!-- 區塊二：線上研習課程直達連結 ＆ 證書上傳專區（一目了然大按鈕）    -->
-        <!-- ================================================================ -->
-        <section id="courses-upload" class="space-y-5 scroll-mt-20 print-break-inside">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs sm:text-sm mb-2">
-                    <span>🎓 區塊二</span>
-                    <span>一站式修課與交證明</span>
+    <!-- ================================================================ -->
+    <!-- 區塊二（清新薄荷綠滿版區塊）：研習課程直達連結 ＆ 證書上傳專區      -->
+    <!-- ================================================================ -->
+    <section id="courses-upload" class="scroll-mt-16 bg-gradient-to-b from-teal-50 via-emerald-50/70 to-teal-100/50 border-b-4 border-teal-200/80 py-12 sm:py-14 print-break-inside">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- 醒目區塊大標頭 -->
+            <div class="bg-white rounded-3xl border-2 border-teal-200 p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
+                <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0">02</span>
+                <div>
+                    <div class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-3 py-0.5 rounded-full mb-1">
+                        🎓 區塊二｜一站式修課與交證明
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-800">研習課程直達連結 ＆ 證書上傳專區</h2>
+                    <p class="text-stone-500 text-sm mt-1">左側按鈕直接前往修課或校網報名；完成磨課師或外縣市研習後，點右側按鈕即可上傳（系統會自動預選對應類別）。</p>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-stone-800">線上研習課程直達連結 ＆ 證書上傳</h2>
-                <p class="text-stone-500 text-sm mt-1">左側按鈕直接開啟線上課程；完成磨課師或外縣市研習後，點右側按鈕即可上傳（會自動幫您選好研習類別）。</p>
             </div>
 
             <!-- 清楚分明的 6 列課程＋上傳卡片 -->
-            <div class="space-y-3.5">
-                <!-- 1. A3（放最前面或標註最醒目，因為是今年最大重點） -->
-                <div class="cute-card rounded-3xl border-2 border-rose-300 bg-gradient-to-r from-white via-rose-50/40 to-orange-50/40 p-5 shadow-md shadow-rose-100/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-4">
+                <!-- 1. A3 -->
+                <div class="bg-white rounded-3xl border-2 border-rose-300 p-5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-rose-500 text-white shadow-sm">🔥 115 重點｜A3</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500 text-white shadow-sm">🔥 115 重點｜A3</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">目前 15% → 目標 60%</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800" data-course-pill="a3">目前 15% → 目標 60%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">A3 數位素養增能研習</h3>
+                        <h3 class="font-bold text-stone-800 text-lg">A3 數位素養增能研習</h3>
                         <p class="text-sm text-stone-600 leading-relaxed">
                             <strong class="text-rose-600">重要：線上課程僅採計「教育部磨課師－A3 數位素養」</strong>！
-                            <a href="#a3-guide" class="text-orange-600 hover:text-orange-800 underline font-bold ml-1">👉 看登入與下載證明教學</a>
+                            <a href="#a3-guide" class="text-teal-700 hover:text-teal-900 underline font-bold ml-1">👉 看登入與下載證明教學</a>
                         </p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
                         <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10002252" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-rose-50 text-rose-600 border-2 border-rose-300 text-sm font-black transition">
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 text-sm font-bold transition">
                             <span>🎓 去上磨課師 A3</span>
                         </a>
-                        <button type="button" data-upload-category="A3" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-400 hover:from-rose-600 hover:to-orange-500 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                        <button type="button" data-upload-category="A3" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-400 hover:from-rose-600 hover:to-orange-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                             <span>📤 上傳 A3 證書</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. B5-1（今年第二重點） -->
-                <div class="cute-card rounded-3xl border-2 border-orange-300 bg-gradient-to-r from-white via-orange-50/40 to-amber-50/40 p-5 shadow-md shadow-orange-100/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 2. B5-1 -->
+                <div class="bg-white rounded-3xl border-2 border-orange-300 p-5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-orange-500 text-white shadow-sm">🔥 115 重點｜B5-1</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white shadow-sm">🔥 115 重點｜B5-1</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">目前 15% → 目標 40%</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800" data-course-pill="b5-1">目前 15% → 目標 40%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">B5-1 生成式 AI 與教育應用工作坊（國中小組）</h3>
+                        <h3 class="font-bold text-stone-800 text-lg">B5-1 生成式 AI 與教育應用工作坊（國中小組）</h3>
                         <p class="text-sm text-stone-600">115 學年起每年須達 40%（118 年達 100%）。可參加新北研習或教育部磨課師線上課。</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
                         <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10003217" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-orange-50 text-orange-600 border-2 border-orange-300 text-sm font-black transition">
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 border-2 border-orange-300 text-sm font-bold transition">
                             <span>🎓 去上磨課師 B5-1</span>
                         </a>
-                        <button type="button" data-upload-category="B5-1" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                        <button type="button" data-upload-category="B5-1" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                             <span>📤 上傳 B5-1 證書</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 3. 新北初階必修 -->
-                <div class="cute-card rounded-3xl border border-amber-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 3. 新北初階必修（已改為磨課師＋需要上傳證明） -->
+                <div class="bg-white rounded-3xl border-2 border-teal-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800">🌟 新北初階必修</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">🌟 新北初階必修</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-100 text-stone-600">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">目前 95% → 目標 100%</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700" data-course-pill="ntpc-2030">目前 95% → 目標 100%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">邁向 2030 的未來教室（新北智慧學習發展）</h3>
-                        <p class="text-sm text-stone-600">所有編制內及新進教師須完成（搭配 A2 取得新北智慧學習初階認證）。於新北影音網完課後會自動入帳！</p>
+                        <h3 class="font-bold text-stone-800 text-lg">邁向 2030 的未來教室（新北智慧學習發展）</h3>
+                        <p class="text-sm text-stone-600">所有編制內及新進教師須完成（搭配 A2 取得新北智慧學習初階認證）。<strong class="text-amber-700">現改由教育部磨課師修課，完課後請下載證明上傳！</strong></p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-                        <a href="https://estudy.ntpc.edu.tw/courses/0000000407/" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white text-sm font-black shadow-sm transition">
-                            <span>🎬 前往新北影音網修課</span>
+                        <a href="https://moocs.moe.edu.tw/moocs/#/course/search?keyword=2030" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300 text-sm font-bold transition">
+                            <span>🎓 磨課師搜尋 2030 課程</span>
                         </a>
-                        <span class="inline-flex items-center px-3.5 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-black">
-                            ✅ 免上傳・自動匯入
-                        </span>
+                        <button type="button" data-upload-category="NTPC2030" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-400 hover:from-amber-600 hover:to-orange-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                            <span>📤 上傳 2030 證書</span>
+                        </button>
                     </div>
                 </div>
 
                 <!-- 4. A1 -->
-                <div class="cute-card rounded-3xl border border-amber-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="bg-white rounded-3xl border-2 border-teal-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-700">📘 A1 基礎必修</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">📘 A1 基礎必修</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-100 text-stone-600">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">目前 98% → 目標 100%</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700" data-course-pill="a1">目前 98% → 目標 100%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">A1 數位學習工作坊（一）</h3>
+                        <h3 class="font-bold text-stone-800 text-lg">A1 數位學習工作坊（一）</h3>
                         <p class="text-sm text-stone-600">所有編制內與新進教師必修。科技輔助自主學習基礎課程。</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
                         <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10003230" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 text-sm font-black transition">
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border-2 border-sky-200 text-sm font-bold transition">
                             <span>🎓 磨課師 A1 課程</span>
                         </a>
-                        <button type="button" data-upload-category="A1" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                        <button type="button" data-upload-category="A1" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                             <span>📤 上傳 A1 證書</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- 5. A2 -->
-                <div class="cute-card rounded-3xl border border-amber-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="bg-white rounded-3xl border-2 border-teal-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-700">📘 A2 基礎必修</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">📗 A2 基礎必修</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-100 text-stone-600">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">目前 96% → 目標 100%</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700" data-course-pill="a2">目前 96% → 目標 100%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">A2 數位學習工作坊（二）</h3>
+                        <h3 class="font-bold text-stone-800 text-lg">A2 數位學習工作坊（二）</h3>
                         <p class="text-sm text-stone-600">所有編制內與新進教師必修。數位學習平臺（因材網／學習吧／均一／PaGamO 四選一）。</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
                         <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10003231" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 text-sm font-black transition">
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border-2 border-sky-200 text-sm font-bold transition">
                             <span>🎓 磨課師 A2 課程</span>
                         </a>
-                        <button type="button" data-upload-category="A2" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                        <button type="button" data-upload-category="A2" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                             <span>📤 上傳 A2 證書</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 6. B3 -->
-                <div class="cute-card rounded-3xl border border-amber-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 6. B3（改為校網公告連結，無磨課師線上課） -->
+                <div class="bg-white rounded-3xl border-2 border-teal-200 p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-teal-100 text-teal-700">🌿 B3 培力工作坊</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-100 text-stone-600">3 小時</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">目前 2% → 目標 5%</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">🌿 B3 培力工作坊</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-100 text-stone-600">實體／教育局場次</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800" data-course-pill="b3">目前 2% → 目標 5%</span>
                         </div>
-                        <h3 class="font-black text-stone-800 text-lg">B3 數位教學指引培力工作坊</h3>
-                        <p class="text-sm text-stone-600">鼓勵各領域老師參加，115 年度全校須達教師總數 5%（約 4 位老師）。</p>
+                        <h3 class="font-bold text-stone-800 text-lg">B3 數位教學指引培力工作坊</h3>
+                        <p class="text-sm text-stone-600">目前無磨課師線上課，請點右側查看<strong>北大國小校網研習公告</strong>報名參加（115 年度須達全校教師總數 5%）。</p>
                     </div>
                     <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-                        <a href="https://moocs.moe.edu.tw/" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-teal-50 text-teal-700 border-2 border-teal-200 text-sm font-black transition">
-                            <span>🎓 前往教育部磨課師</span>
+                        <a href="https://www.bdes.ntpc.edu.tw/p/404-1000-10551.php" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-800 border-2 border-teal-300 text-sm font-bold transition">
+                            <span>🏫 查看校網 B3 研習公告</span>
                         </a>
-                        <button type="button" data-upload-category="B3" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                        <button type="button" data-upload-category="B3" class="upload-trigger inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                             <span>📤 上傳 B3 證書</span>
                         </button>
                     </div>
@@ -418,233 +441,75 @@
             </div>
 
             <!-- PS1 & PS2 可愛雙卡提醒 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200/80 p-5 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-black text-base shadow-sm shrink-0">PS1</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div class="bg-white rounded-3xl border-2 border-emerald-300 p-5 flex items-start gap-4 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">PS1</div>
                     <div>
-                        <h3 class="font-black text-emerald-900 text-base">✅ 新北市辦理之研習：免上傳！</h3>
-                        <p class="text-emerald-900/80 text-sm mt-1 leading-relaxed">
+                        <h3 class="font-bold text-emerald-900 text-base">✅ 新北市辦理之研習：免上傳！</h3>
+                        <p class="text-stone-600 text-sm mt-1 leading-relaxed">
                             參加新北市教育局或本市各校辦理的實體／線上研習，系統會<strong>自動納入新北市研習紀錄</strong>，老師不用再上傳證明喔！
                         </p>
                     </div>
                 </div>
-                <div class="rounded-3xl bg-gradient-to-br from-amber-50 to-rose-50 border-2 border-orange-200/80 p-5 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-400 text-white flex items-center justify-center font-black text-base shadow-sm shrink-0">PS2</div>
+                <div class="bg-white rounded-3xl border-2 border-orange-300 p-5 flex items-start gap-4 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-400 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">PS2</div>
                     <div>
-                        <h3 class="font-black text-rose-900 text-base">📤 外縣市或磨課師：請上傳證明</h3>
-                        <p class="text-rose-900/80 text-sm mt-1 leading-relaxed">
-                            完課後請至<strong>全國教師在職進修網</strong>或<strong>教育部磨課師</strong>下載證明（PDF 或截圖），點上方按鈕上傳，資訊組會幫大家登錄系統！
+                        <h3 class="font-bold text-rose-900 text-base">📤 磨課師或外縣市研習：請上傳證明</h3>
+                        <p class="text-stone-600 text-sm mt-1 leading-relaxed">
+                            完課後請至<strong>教育部磨課師</strong>或<strong>全國教師在職進修網</strong>下載證明（PDF 或截圖），點上方按鈕上傳，資訊組會幫大家登錄系統！
                         </p>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ================================================================ -->
-        <!-- 區塊三：全校教學與載具運用 KPI + 三擇一成效評估圖解 + 課程地圖     -->
-        <!-- ================================================================ -->
-        <section id="school-kpi" class="space-y-6 scroll-mt-20 print-break-inside">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs sm:text-sm mb-2">
-                    <span>🌈 區塊三</span>
-                    <span>全校共同推動指標</span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-stone-800">全校教學、載具時數與成效評估 KPI</h2>
-            </div>
-
-            <!-- 4 張大字重點指標卡片 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- 指標 1：載具與平臺時數 -->
-                <div class="cute-card rounded-3xl p-6 border-2 border-sky-100 shadow-sm">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-blue-100 text-2xl flex items-center justify-center shrink-0">📱</span>
-                        <div>
-                            <h3 class="font-black text-stone-800 text-lg">載具與學習平臺時數</h3>
-                            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">✓ 系統自動計算・免上傳</span>
-                        </div>
+    <!-- ================================================================ -->
+    <!-- 區塊三（柔和薰衣草紫滿版區塊）：研習認列名稱對照 ＆ 磨課師操作教學  -->
+    <!-- ================================================================ -->
+    <section id="guides" class="scroll-mt-16 bg-gradient-to-b from-violet-50 via-purple-50/60 to-fuchsia-50/50 py-12 sm:py-14 print-break-inside">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- 醒目區塊大標頭 -->
+            <div class="bg-white rounded-3xl border-2 border-violet-200 p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
+                <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-400 to-purple-500 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0">03</span>
+                <div>
+                    <div class="inline-block text-xs font-bold text-violet-700 bg-violet-50 px-3 py-0.5 rounded-full mb-1">
+                        📖 區塊三｜圖文對照與操作說明
                     </div>
-                    <p class="text-sm text-stone-600 leading-relaxed mb-3">
-                        請多運用平板於各領域教學與學校活動（透過 MDM 與教育資料平臺自動統計）。
-                    </p>
-                    <div class="space-y-1.5 text-sm font-bold text-sky-900 bg-sky-50/90 border border-sky-200/70 rounded-2xl px-4 py-3">
-                        <div>• 學習平臺：每校每月 ≧ <span class="text-sky-600 font-black">平板數 × 4 小時</span></div>
-                        <div>• 學習載具：每校每月 ≧ <span class="text-sky-600 font-black">平板數 × 4 小時</span></div>
-                    </div>
-                </div>
-
-                <!-- 指標 2：公開觀議課 -->
-                <div class="cute-card rounded-3xl p-6 border-2 border-teal-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-100 to-emerald-100 text-2xl flex items-center justify-center shrink-0">🎥</span>
-                            <div>
-                                <h3 class="font-black text-stone-800 text-lg">數位學習公開觀議課</h3>
-                                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">每年至少 1 場</span>
-                            </div>
-                        </div>
-                        <p class="text-sm text-stone-600 leading-relaxed">
-                            全校每年至少辦理 <strong class="text-teal-700 text-base">1 場</strong> 數位學習模式之公開觀議課，促進教師間數位教學交流與分享。
-                        </p>
-                    </div>
-                    <div class="mt-4 inline-flex items-center gap-2 text-sm font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-2xl self-start">
-                        <span>🎉 本校累計已辦理 <span id="stats-open-classes" class="text-lg">8</span> 場！</span>
-                    </div>
-                </div>
-
-                <!-- 指標 3：學習成效評估 -->
-                <div class="cute-card rounded-3xl p-6 border-2 border-amber-100 shadow-sm">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 text-2xl flex items-center justify-center shrink-0">📝</span>
-                        <div>
-                            <h3 class="font-black text-stone-800 text-lg">學習成效評估（三擇一）</h3>
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">每學期 1 次・至少 1 班</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-stone-600 leading-relaxed mb-3">
-                        <strong>每學期</strong>至少辦理 <strong>1 次</strong>，採「<strong>三擇一（平臺）＋科技化評量</strong>」，每次至少實施 <strong>1 班</strong>。
-                    </p>
-                    <a href="https://estudy.ntpc.edu.tw/Page/Media/MediaList.aspx?0190" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-black transition">
-                        <span>▶️ 觀看實施方式參考影片</span>
-                    </a>
-                </div>
-
-                <!-- 指標 4：學習扶助融入數位教學 -->
-                <div class="cute-card rounded-3xl p-6 border-2 border-pink-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 text-2xl flex items-center justify-center shrink-0">🤝</span>
-                            <div>
-                                <h3 class="font-black text-stone-800 text-lg">學習扶助融入數位教學</h3>
-                                <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">班級比率 ≧ 50%</span>
-                            </div>
-                        </div>
-                        <p class="text-sm text-stone-600 leading-relaxed">
-                            學習扶助班級融入數位教學之班級數比率須達 <strong class="text-rose-600 text-lg">50% 以上</strong>，善用數位平臺輔助孩子個別化學習。
-                        </p>
-                    </div>
-                    <div class="mt-4 text-xs font-bold text-rose-700 bg-rose-50/80 border border-rose-200/70 rounded-2xl px-4 py-2">
-                        💡 推薦搭配因材網、均一教育平臺進行補救診斷
-                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-800">研習認列名稱對照 ＆ 磨課師操作教學</h2>
+                    <p class="text-stone-500 text-sm mt-1">點擊每一項標題即可展開或收合詳細說明。</p>
                 </div>
             </div>
 
-            <!-- 視覺圖解：114 年起學習成效「三擇一 + 科技化評量」 -->
-            <div class="cute-card rounded-3xl border-2 border-amber-200/70 p-6 shadow-sm">
-                <h3 class="font-black text-stone-800 text-lg mb-4 flex items-center gap-2">
-                    <span>📌</span>
-                    <span>114 年起成效評估架構：「三擇一（平臺）」＋「科技化評量」</span>
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 p-4">
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-white text-xs font-black mb-2.5">三擇一（平臺評估）</div>
-                        <ul class="space-y-1.5 text-stone-700 font-bold text-sm">
-                            <li>① 單元學習成效（平臺）</li>
-                            <li>② 單元學後補救教學成效（平臺）</li>
-                            <li>③ 短期學習扶助教學成效（平臺）</li>
-                        </ul>
-                    </div>
-                    <div class="rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 p-4">
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black mb-2.5">必要項目</div>
-                        <div class="text-stone-800 font-black text-base mt-1">科技化評量</div>
-                        <p class="text-sm text-stone-600 mt-1">搭配學習扶助科技化評量系統檢視學生學習成效。</p>
-                    </div>
-                    <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-stone-500 text-white text-xs font-black mb-2.5">選用項目</div>
-                        <div class="text-stone-800 font-black text-base mt-1">縣市學力檢測</div>
-                        <p class="text-sm text-stone-600 mt-1">配合本市年度學力檢測成果作為輔助參考。</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 視覺圖解：新北市智慧學習種子教師培訓課程地圖 -->
-            <div class="cute-card rounded-3xl border-2 border-orange-200/70 p-6 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <h3 class="font-black text-stone-800 text-lg">🗺️ 新北市智慧學習種子教師培訓課程地圖</h3>
-                    <span class="text-xs sm:text-sm font-bold text-orange-700 bg-orange-50 px-3 py-1 rounded-full">進階認證 B 為選修，鼓勵老師參加（需薦派）</span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                    <div class="rounded-2xl border-2 border-sky-200 bg-gradient-to-b from-sky-50/90 to-white p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-black text-sky-600 mb-1">STEP 1｜教育部必修</div>
-                            <div class="font-black text-stone-800 text-base mb-2.5">基礎工作坊（共 6 小時）</div>
-                            <ul class="text-sm text-stone-600 space-y-1.5">
-                                <li>• <strong>A1 工作坊(一)</strong>：科技輔助自主學習（3h）</li>
-                                <li>• <strong>A2 工作坊(二)</strong>：平臺必選修（3h，因材網／學習吧／均一／PaGamO 四選一）</li>
-                            </ul>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-sky-100 text-xs font-black text-sky-700">🎯 全校編制教師須達 100%</div>
-                    </div>
-
-                    <div class="rounded-2xl border-2 border-amber-200 bg-gradient-to-b from-amber-50/90 to-white p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-black text-amber-600 mb-1">STEP 2｜新北〔初階認證〕</div>
-                            <div class="font-black text-stone-800 text-base mb-2.5">新北初階培訓（共 6 小時）</div>
-                            <ul class="text-sm text-stone-600 space-y-1.5">
-                                <li>• <strong>A2 平臺必選修</strong>（3h，與教育部 A2 互通抵免）</li>
-                                <li>• <strong>新北必修課</strong>：邁向 2030 的未來教室（3h，新北影音網）</li>
-                            </ul>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-amber-100 text-xs font-black text-amber-700">🌱 新進教師須完成認證</div>
-                    </div>
-
-                    <div class="rounded-2xl border-2 border-teal-200 bg-gradient-to-b from-teal-50/90 to-white p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-black text-teal-600 mb-1">STEP 3｜新北〔進階認證〕</div>
-                            <div class="font-black text-stone-800 text-base mb-2.5">種子教師進階（選修）</div>
-                            <ul class="text-sm text-stone-600 space-y-1.5">
-                                <li>• <strong>B 系列工作坊</strong>（B1～B5，共 9–12 小時）</li>
-                                <li>• 實作一個月並上傳教學活動設計至「來尬冊平臺」</li>
-                            </ul>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-teal-100 text-xs font-black text-teal-700">🏅 取得種子教師認證證書</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================ -->
-        <!-- 區塊四：研習認列名稱對照 ＆ 磨課師操作步驟（清楚好展開）          -->
-        <!-- ================================================================ -->
-        <section id="guides" class="space-y-4 scroll-mt-20 print-break-inside">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 font-black text-xs sm:text-sm mb-2">
-                    <span>📖 區塊四</span>
-                    <span>圖文對照與操作說明</span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-stone-800">研習認列名稱對照 ＆ 磨課師操作教學</h2>
-                <p class="text-stone-500 text-sm mt-1">點擊每一項標題即可展開或收合詳細說明。</p>
-            </div>
-
-            <div class="space-y-3">
+            <div class="space-y-3.5">
                 <!-- 摺疊 1（預設展開）：A3 磨課師 3 步驟教學 -->
-                <div id="a3-guide" class="accordion-item cute-card rounded-3xl border-2 border-rose-200 shadow-sm overflow-hidden scroll-mt-20">
-                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-rose-50/50 transition cursor-pointer" aria-expanded="true">
+                <div id="a3-guide" class="accordion-item bg-white rounded-3xl border-2 border-violet-200 shadow-sm overflow-hidden scroll-mt-20">
+                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition cursor-pointer" aria-expanded="true">
                         <div>
-                            <div class="font-black text-stone-800 text-base sm:text-lg">🌸 (一) A3 數位素養增能研習 — 教育部磨課師 3 步驟操作教學</div>
+                            <div class="font-bold text-stone-800 text-base sm:text-lg">🌸 (一) A3 數位素養增能研習 — 教育部磨課師 3 步驟操作教學</div>
                             <div class="text-xs sm:text-sm text-rose-600 font-bold mt-0.5">113 年起數位素養線上課僅採計磨課師「A3 數位素養」（臺教資(三)字第 1132700660A 號函）</div>
                         </div>
-                        <span class="accordion-icon w-9 h-9 rounded-full bg-rose-100 text-rose-600 inline-flex items-center justify-center transition-transform duration-200 rotate-180 shrink-0 font-black">⌄</span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-violet-100 text-violet-700 inline-flex items-center justify-center transition-transform duration-200 rotate-180 shrink-0 font-bold">⌄</span>
                     </button>
                     <div class="accordion-content open px-6 pb-6 text-sm text-stone-600 space-y-4 leading-relaxed">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                            <div class="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/70 to-white p-4">
-                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-500 text-white font-black text-sm mb-2">1</div>
-                                <div class="font-black text-stone-800 text-base mb-1">用 OpenID 登入磨課師</div>
+                            <div class="rounded-2xl border-2 border-rose-100 bg-rose-50/40 p-4">
+                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-500 text-white font-bold text-sm mb-2">1</div>
+                                <div class="font-bold text-stone-800 text-base mb-1">用 OpenID 登入磨課師</div>
                                 <p class="text-sm text-stone-600 leading-relaxed">
                                     前往 <a href="https://moocs.moe.edu.tw/" target="_blank" rel="noopener noreferrer" class="text-rose-600 font-bold underline">教育部磨課師+</a>，點「登入」→ 選<strong>「使用教育雲端帳號或縣市帳號登入」</strong>（新北 OpenID），時數才會匯入全國教師在職進修網。
                                 </p>
                             </div>
-                            <div class="rounded-2xl border border-orange-200/80 bg-gradient-to-br from-orange-50/70 to-white p-4">
-                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-500 text-white font-black text-sm mb-2">2</div>
-                                <div class="font-black text-stone-800 text-base mb-1">搜尋報名「A3 數位素養」</div>
+                            <div class="rounded-2xl border-2 border-orange-100 bg-orange-50/40 p-4">
+                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-500 text-white font-bold text-sm mb-2">2</div>
+                                <div class="font-bold text-stone-800 text-base mb-1">搜尋報名「A3 數位素養」</div>
                                 <p class="text-sm text-stone-600 leading-relaxed">
-                                    點上方放大鏡搜尋 <code class="px-2 py-0.5 rounded-lg bg-white border border-orange-200 text-orange-700 font-black">A3</code>，或直接點 <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10002252" target="_blank" rel="noopener noreferrer" class="text-orange-600 font-bold underline">A3 課程直達連結</a>，完成 3 小時課程與測驗。
+                                    點上方放大鏡搜尋 <code class="px-2 py-0.5 rounded-lg bg-white border border-orange-200 text-orange-700 font-bold">A3</code>，或直接點 <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10002252" target="_blank" rel="noopener noreferrer" class="text-orange-600 font-bold underline">A3 課程直達連結</a>，完成 3 小時課程與測驗。
                                 </p>
                             </div>
-                            <div class="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 to-white p-4">
-                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white font-black text-sm mb-2">3</div>
-                                <div class="font-black text-stone-800 text-base mb-1">下載證明並上傳表單</div>
+                            <div class="rounded-2xl border-2 border-amber-100 bg-amber-50/40 p-4">
+                                <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm mb-2">3</div>
+                                <div class="font-bold text-stone-800 text-base mb-1">下載證明並上傳表單</div>
                                 <p class="text-sm text-stone-600 leading-relaxed">
                                     通過後到<strong>「我修的課」</strong>，確認顯示「通過」（時數 3），下載「學習證明」PDF 後點下方按鈕上傳就完成囉！
                                 </p>
@@ -652,34 +517,36 @@
                         </div>
                         <div class="no-print flex flex-wrap items-center gap-3">
                             <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10002252" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-rose-50 text-rose-600 border-2 border-rose-300 text-sm font-black transition">
+                               class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 text-sm font-bold transition">
                                 <span>🎓 直達磨課師 A3 課程</span>
                             </a>
-                            <button type="button" data-upload-category="A3" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-400 hover:from-rose-600 hover:to-orange-500 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                            <button type="button" data-upload-category="A3" class="upload-trigger inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-400 hover:from-rose-600 hover:to-orange-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                                 <span>📤 立即上傳 A3 研習證明</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 摺疊 2：新北智慧學習初階認證 -->
-                <div class="accordion-item cute-card rounded-3xl border border-orange-200/80 shadow-sm overflow-hidden">
-                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-orange-50/50 transition cursor-pointer" aria-expanded="false">
+                <!-- 摺疊 2：新北智慧學習初階認證（更新為磨課師連結） -->
+                <div class="accordion-item bg-white rounded-3xl border-2 border-violet-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition cursor-pointer" aria-expanded="false">
                         <div>
-                            <div class="font-black text-stone-800 text-base sm:text-lg">🌟 (二) 新北市智慧學習種子教師初階認證（必修 3h ＋ 必選修 3h）</div>
-                            <div class="text-xs sm:text-sm text-stone-500 mt-0.5">點擊展開查看新北研習系統採計之完整課程名稱</div>
+                            <div class="font-bold text-stone-800 text-base sm:text-lg">🌟 (二) 新北市智慧學習種子教師初階認證（必修 3h ＋ 必選修 3h）</div>
+                            <div class="text-xs sm:text-sm text-stone-500 mt-0.5">點擊展開查看新北研習系統採計之完整課程名稱與磨課師連結</div>
                         </div>
-                        <span class="accordion-icon w-9 h-9 rounded-full bg-orange-100 text-orange-600 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-black">⌄</span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-violet-100 text-violet-700 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-bold">⌄</span>
                     </button>
                     <div class="accordion-content px-6 pb-6 text-sm text-stone-600 space-y-3 leading-relaxed">
-                        <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
-                            <div class="font-black text-stone-800">1. 必修 3 小時研習名稱：</div>
-                            <p class="text-orange-700 font-black text-base">智慧學習種子教師必修課程：邁向 2030 的未來教室：新北智慧學習發展</p>
-                            <p class="text-xs sm:text-sm text-stone-500">線上修課網址：<a href="https://estudy.ntpc.edu.tw/courses/0000000407/" target="_blank" rel="noopener noreferrer" class="text-orange-600 underline font-bold">https://estudy.ntpc.edu.tw/courses/0000000407/</a></p>
+                        <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 space-y-1.5">
+                            <div class="font-bold text-stone-800">1. 必修 3 小時研習名稱：</div>
+                            <p class="text-orange-700 font-bold text-base">智慧學習種子教師必修課程：邁向 2030 的未來教室：新北智慧學習發展</p>
+                            <p class="text-xs sm:text-sm text-stone-600">
+                                教育部磨課師修課搜尋網址：<a href="https://moocs.moe.edu.tw/moocs/#/course/search?keyword=2030" target="_blank" rel="noopener noreferrer" class="text-orange-600 underline font-bold break-all">https://moocs.moe.edu.tw/moocs/#/course/search?keyword=2030</a>（完課後請下載證明上傳）
+                            </p>
                         </div>
-                        <div class="bg-orange-50/60 rounded-2xl p-4 border border-orange-200/80 space-y-1.5">
-                            <div class="font-black text-stone-800">2. 必選修 3 小時研習名稱（四選一即可，等同 A2）：</div>
-                            <ul class="list-disc pl-5 space-y-1 text-stone-700 font-medium">
+                        <div class="bg-violet-50/60 rounded-2xl p-4 border border-violet-200 space-y-1.5">
+                            <div class="font-bold text-stone-800">2. 必選修 3 小時研習名稱（四選一即可，等同 A2）：</div>
+                            <ul class="list-disc pl-5 space-y-1 text-stone-700">
                                 <li>新北親師生平台暨 <strong>PaGamO</strong> 初階研習</li>
                                 <li>新北親師生平台暨 <strong>因材網</strong> 初階研習－數位學習工作坊(二)</li>
                                 <li>新北親師生平台暨 <strong>學習吧</strong> 初階研習－數位學習工作坊(二)</li>
@@ -690,22 +557,22 @@
                 </div>
 
                 <!-- 摺疊 3：教育部 A1 / A2 認列名稱 -->
-                <div class="accordion-item cute-card rounded-3xl border border-orange-200/80 shadow-sm overflow-hidden">
-                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-orange-50/50 transition cursor-pointer" aria-expanded="false">
+                <div class="accordion-item bg-white rounded-3xl border-2 border-violet-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition cursor-pointer" aria-expanded="false">
                         <div>
-                            <div class="font-black text-stone-800 text-base sm:text-lg">📘 (三) 教育部數位學習工作坊 A1 / A2 認列名稱對照</div>
+                            <div class="font-bold text-stone-800 text-base sm:text-lg">📘 (三) 教育部數位學習工作坊 A1 / A2 認列名稱對照</div>
                             <div class="text-xs sm:text-sm text-stone-500 mt-0.5">所有編制內教師與新進教師必修各 3 小時</div>
                         </div>
-                        <span class="accordion-icon w-9 h-9 rounded-full bg-orange-100 text-orange-600 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-black">⌄</span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-violet-100 text-violet-700 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-bold">⌄</span>
                     </button>
                     <div class="accordion-content px-6 pb-6 text-sm text-stone-600 space-y-3 leading-relaxed">
-                        <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200/70">
-                            <div class="font-black text-stone-800 mb-1">1. 數位學習工作坊(一) A1（3 小時）</div>
+                        <div class="bg-sky-50/80 rounded-2xl p-4 border border-sky-200">
+                            <div class="font-bold text-stone-800 mb-1">1. 數位學習工作坊(一) A1（3 小時）</div>
                             <p>研習名稱：<strong class="text-sky-700">數位學習工作坊-A1</strong>（或教育部磨課師「A1 數位學習工作坊(一)」）</p>
                         </div>
-                        <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200/70 space-y-1.5">
-                            <div class="font-black text-stone-800">2. 數位學習工作坊(二) A2（3 小時，等同學習平台必選修，先前已完成可抵用，四選一）</div>
-                            <ul class="list-disc pl-5 space-y-1 text-stone-700 font-medium">
+                        <div class="bg-sky-50/80 rounded-2xl p-4 border border-sky-200 space-y-1.5">
+                            <div class="font-bold text-stone-800">2. 數位學習工作坊(二) A2（3 小時，等同學習平台必選修，先前已完成可抵用，四選一）</div>
+                            <ul class="list-disc pl-5 space-y-1 text-stone-700">
                                 <li>A2－新北親師生平台暨 PaGamO 初階研習</li>
                                 <li>A2－新北親師生平台暨 學習吧 初階研習</li>
                                 <li>A2－新北親師生平台暨 均一 初階研習</li>
@@ -715,42 +582,40 @@
                     </div>
                 </div>
 
-                <!-- 摺疊 4：校內自辦工作坊與高峰會時程 -->
-                <div class="accordion-item cute-card rounded-3xl border border-orange-200/80 shadow-sm overflow-hidden">
-                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-orange-50/50 transition cursor-pointer" aria-expanded="false">
+                <!-- 摺疊 4：116 年數位學習高峰會時程（已移除校內自辦工作坊規定） -->
+                <div class="accordion-item bg-white rounded-3xl border-2 border-violet-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition cursor-pointer" aria-expanded="false">
                         <div>
-                            <div class="font-black text-stone-800 text-base sm:text-lg">🗓️ (四) 校內自辦工作坊規定 ＆ 116 年數位學習高峰會時程</div>
-                            <div class="text-xs sm:text-sm text-stone-500 mt-0.5">含講師資格規範、B5-1 核准規定與歷年高峰會成果連結</div>
+                            <div class="font-bold text-stone-800 text-base sm:text-lg">🗓️ (四) 116 年數位學習高峰會時程 ＆ 歷年參考成果</div>
+                            <div class="text-xs sm:text-sm text-stone-500 mt-0.5">查看 116 年 5 月高峰會預告與歷年成果報告</div>
                         </div>
-                        <span class="accordion-icon w-9 h-9 rounded-full bg-orange-100 text-orange-600 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-black">⌄</span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-violet-100 text-violet-700 inline-flex items-center justify-center transition-transform duration-200 shrink-0 font-bold">⌄</span>
                     </button>
                     <div class="accordion-content px-6 pb-6 text-sm text-stone-600 space-y-3 leading-relaxed">
                         <ul class="list-disc pl-5 space-y-2">
-                            <li><strong>校內自辦工作坊規定：</strong>學校倘自行辦理上述工作坊，須由<strong>教育部核准講師</strong>授課且開課時數達 <strong>3 小時</strong>方符合規定；其中 <strong>B5-1 生成式 AI 與教育應用工作坊</strong>須經數位學習辦公室核准辦理。</li>
                             <li><strong>116 年數位學習高峰會：</strong>訂於 <strong>116 年 5 月</strong>辦理，相關會議資訊及智慧學習典範學校分區發表會將另案通知。</li>
                             <li>
                                 <strong>歷年參考資料：</strong>
-                                <a href="https://mis.ntpc.edu.tw/p/405-1001-11681,c1048.php" target="_blank" rel="noopener noreferrer" class="text-orange-600 underline font-bold">114 學年度數位學習高峰會</a>
+                                <a href="https://mis.ntpc.edu.tw/p/405-1001-11681,c1048.php" target="_blank" rel="noopener noreferrer" class="text-violet-700 underline font-bold">114 學年度數位學習高峰會</a>
                                 ｜
-                                <a href="https://mis.ntpc.edu.tw/var/file/1/1001/attach/77/pta_14956_7123008_49501.pdf" target="_blank" rel="noopener noreferrer" class="text-orange-600 underline font-bold">113 學年度成果報告（PDF）</a>
+                                <a href="https://mis.ntpc.edu.tw/var/file/1/1001/attach/77/pta_14956_7123008_49501.pdf" target="_blank" rel="noopener noreferrer" class="text-violet-700 underline font-bold">113 學年度成果報告（PDF）</a>
                             </li>
                         </ul>
                     </div>
                 </div>
             </div>
-        </section>
-
-    </main>
+        </div>
+    </section>
 
     <!-- 溫暖頁尾 Footer -->
-    <footer class="bg-gradient-to-r from-stone-800 via-stone-900 to-amber-950 text-amber-50 mt-14">
+    <footer class="bg-gradient-to-r from-stone-800 via-stone-900 to-amber-950 text-amber-50">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-center sm:text-left text-sm space-y-1">
-                <p class="text-white font-black text-base">🏫 新北市三峽區北大國民小學｜教務處資訊組</p>
+                <p class="text-white font-bold text-base">🏫 新北市三峽區北大國民小學｜教務處資訊組</p>
                 <p class="text-amber-200/80 text-xs sm:text-sm">依據：新北市政府教育局 115 年 8 月 20 日 新北教研資字第 1151633785 號函</p>
             </div>
             <div class="no-print flex items-center gap-2.5">
-                <button type="button" data-upload-category="" class="upload-trigger px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                <button type="button" data-upload-category="" class="upload-trigger px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                     📤 上傳研習證明
                 </button>
                 <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-50 text-sm font-bold border border-white/20 transition cursor-pointer">
@@ -766,19 +631,15 @@
             <div class="flex items-start justify-between gap-3 mb-3">
                 <div class="flex items-center gap-2.5">
                     <span class="w-10 h-10 rounded-2xl bg-amber-100 text-xl flex items-center justify-center shrink-0">🔧</span>
-                    <h3 id="setup-modal-title" class="text-lg font-black text-stone-800">尚待串接貴校 GAS 上傳表單網址</h3>
+                    <h3 id="setup-modal-title" class="text-lg font-bold text-stone-800">尚待串接貴校 GAS 上傳表單網址</h3>
                 </div>
-                <button type="button" id="close-setup-x" class="text-stone-400 hover:text-stone-600 p-1 rounded-full cursor-pointer font-black text-lg">✕</button>
+                <button type="button" id="close-setup-x" class="text-stone-400 hover:text-stone-600 p-1 rounded-full cursor-pointer font-bold text-lg">✕</button>
             </div>
             <div class="text-sm text-stone-600 space-y-3 leading-relaxed">
-                <p>您剛點選了 <strong id="modal-category-name" class="text-rose-600">研習證明上傳</strong>。請資訊組承辦人依照 <code class="bg-orange-50 px-2 py-0.5 rounded-lg text-orange-800 font-bold">部署與嵌入操作手冊.md</code> 完成以下 2 步驟即可啟用：</p>
-                <ol class="list-decimal pl-5 space-y-2 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-stone-700">
-                    <li>將 <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200">gas_certificate_uploader</code> 內的程式碼部署為 Google Apps Script 網頁應用程式，複製網址（結尾為 <code class="bg-white px-1 rounded border">/exec</code>）。</li>
-                    <li>打開本網頁檔案，找到下方程式碼中的 <code class="bg-white px-1.5 py-0.5 rounded border text-rose-700 font-black">UPLOAD_WEBAPP_URL</code>，貼上該網址，全部按鈕就會同步生效！</li>
-                </ol>
+                <p>您剛點選了 <strong id="modal-category-name" class="text-rose-600">研習證明上傳</strong>。請於程式碼中的 <code class="bg-orange-50 px-2 py-0.5 rounded-lg text-rose-700 font-bold">UPLOAD_WEBAPP_URL</code> 填入貴校 GAS 網頁應用程式網址。</p>
             </div>
             <div class="mt-5 flex justify-end">
-                <button type="button" id="close-setup-btn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-400 to-rose-400 hover:from-orange-500 hover:to-rose-500 text-white text-sm font-black shadow-sm transition cursor-pointer">
+                <button type="button" id="close-setup-btn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-400 to-rose-400 hover:from-orange-500 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                     我知道了
                 </button>
             </div>
@@ -788,17 +649,20 @@
     <script>
         /**
          * ====================================================================
-         * 【資訊組長唯一需要設定的兩個區塊】
-         * 1. UPLOAD_WEBAPP_URL：貼上您的 Google Apps Script 網頁應用程式網址（/exec）
-         * 2. SCHOOL_STATS：日後從新北系統匯出最新報表時，只需更新這 6 項百分比與日期
+         * 【北大國小專屬設定】
+         * 1. UPLOAD_WEBAPP_URL：已串接貴校 GAS 網頁應用程式網址（同時提供「個人缺課查詢」與「證書上傳」）
+         * 2. PUBLIC_STATS_SHEET_ID：執行 GAS initSystem() 後會產生一個「公開唯讀百分比同步表」ID
+         *    （僅含 6 項全校百分比與更新日期，完全沒有老師姓名！），貼上後即可直接由 Google 試算表
+         *    即時同步首頁進度條與更新日期，以後永遠免改程式碼、免再推 GitHub！
          * ====================================================================
          */
-        const UPLOAD_WEBAPP_URL = 'https://script.google.com/a/macros/apps.ntpc.edu.tw/s/AKfycbz1tC8_1FyXaN5xOH1mWzcg8VjZ2sYohICT8EoC3ykQ8awt3j4bQnIkkUYd_dns8bmx/exec'; // 例如：'https://script.google.com/macros/s/AKfycbxxxx/exec'
+        const UPLOAD_WEBAPP_URL = 'https://script.google.com/a/macros/apps.ntpc.edu.tw/s/AKfycbz1tC8_1FyXaN5xOH1mWzcg8VjZ2sYohICT8EoC3ykQ8awt3j4bQnIkkUYd_dns8bmx/exec';
+        const PUBLIC_STATS_SHEET_ID = 'https://docs.google.com/spreadsheets/d/1_undyAxMNGkkE9d1sbM1J2e47a9OWt3SeItUIyHyCOQ/edit'; // 執行 GAS initSystem() 後，將印出的公開唯讀同步表 ID 貼在這裡
 
+        // 預設數據（若同資料夾未放置 NEW.xls / NEW.xlsx 或在本機直接雙擊開啟時作為保底顯示）
         const SCHOOL_STATS = {
             updatedDate: '2026-12-23',
-            teacherCount: 67,      // 115 學年度普通班及特殊班編制教師數
-            openClassCount: 8,     // 累計數位學習公開授課場次
+            teacherCount: 67,
             items: [
                 {
                     id: 'a3',
@@ -812,6 +676,7 @@
                     priority: 'focus',
                     audience: '編制內教師（115 年 60%，118 年達 100%）',
                     courseUrl: 'https://moocs.moe.edu.tw/moocs/#/course/detail/10002252',
+                    courseBtnLabel: '去上課',
                     uploadCode: 'A3',
                     barGradient: 'from-rose-400 to-pink-500',
                     badgeBg: 'bg-rose-100 text-rose-700 border-rose-200'
@@ -828,6 +693,7 @@
                     priority: 'focus',
                     audience: '編制內教師（每年 40%，118 年達 100%）',
                     courseUrl: 'https://moocs.moe.edu.tw/moocs/#/course/detail/10003217',
+                    courseBtnLabel: '去上課',
                     uploadCode: 'B5-1',
                     barGradient: 'from-orange-400 to-amber-500',
                     badgeBg: 'bg-orange-100 text-orange-700 border-orange-200'
@@ -844,6 +710,7 @@
                     priority: 'almost',
                     audience: '所有編制內教師（含新進）',
                     courseUrl: 'https://moocs.moe.edu.tw/moocs/#/course/detail/10003230',
+                    courseBtnLabel: '去上課',
                     uploadCode: 'A1',
                     barGradient: 'from-sky-400 to-blue-500',
                     badgeBg: 'bg-sky-100 text-sky-700 border-sky-200'
@@ -860,6 +727,7 @@
                     priority: 'almost',
                     audience: '所有編制內教師（含新進）',
                     courseUrl: 'https://moocs.moe.edu.tw/moocs/#/course/detail/10003231',
+                    courseBtnLabel: '去上課',
                     uploadCode: 'A2',
                     barGradient: 'from-cyan-400 to-sky-500',
                     badgeBg: 'bg-sky-100 text-sky-700 border-sky-200'
@@ -874,9 +742,10 @@
                     targetPercent: 100,
                     targetLabel: '100%',
                     priority: 'almost',
-                    audience: '編制內及新進教師須完成（3 小時）',
-                    courseUrl: 'https://estudy.ntpc.edu.tw/courses/0000000407/',
-                    uploadCode: '',
+                    audience: '編制內及新進教師須完成（磨課師修課並上傳證明）',
+                    courseUrl: 'https://moocs.moe.edu.tw/moocs/#/course/search?keyword=2030',
+                    courseBtnLabel: '磨課師修課',
+                    uploadCode: 'NTPC2030',
                     barGradient: 'from-amber-400 to-yellow-500',
                     badgeBg: 'bg-amber-100 text-amber-800 border-amber-200'
                 },
@@ -890,8 +759,9 @@
                     targetPercent: 5,
                     targetLabel: '5%',
                     priority: 'normal',
-                    audience: '鼓勵參加（115 年度須達教師總數 5%）',
-                    courseUrl: 'https://moocs.moe.edu.tw/',
+                    audience: '無線上課，請看校網公告報名（年度須達 5%）',
+                    courseUrl: 'https://www.bdes.ntpc.edu.tw/p/404-1000-10551.php',
+                    courseBtnLabel: '校網公告',
                     uploadCode: 'B3',
                     barGradient: 'from-emerald-400 to-teal-500',
                     badgeBg: 'bg-emerald-100 text-emerald-700 border-emerald-200'
@@ -899,7 +769,242 @@
             ]
         };
 
-        const STORAGE_KEY = 'bdps_115_kpi_personal_v3';
+        const STORAGE_KEY = 'bdps_115_kpi_personal_v4';
+
+        /**
+         * 自動同步全校進度（優先讀取 Google 雲端公開唯讀百分比表；若尚未設定則自動改讀同資料夾更新日期.txt 與 NEW.xls）
+         */
+        async function tryAutoLoadExternalData() {
+            const bust = '&t=' + Date.now();
+            const badge = document.getElementById('data-source-badge');
+
+            // 1. 最優先：從 Google 雲端「公開唯讀百分比同步表」（零個資！）即時讀取
+            const pubId = (PUBLIC_STATS_SHEET_ID || '').trim();
+            if (pubId) {
+                try {
+                    const csvUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(pubId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('公開百分比')}${bust}`;
+                    const res = await fetch(csvUrl, { cache: 'no-store' });
+                    if (res.ok) {
+                        const csvText = await res.text();
+                        if (applyPublicCsvStats(csvText)) {
+                            if (badge) {
+                                badge.textContent = '✓ 已即時同步雲端試算表';
+                                badge.classList.remove('hidden');
+                            }
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // fallback to local files if cloud sheet unreachable
+                }
+            }
+
+            // 2. 備援：從同資料夾讀取「更新日期.txt」與「NEW.xls / NEW.xlsx」
+            const localBust = '?t=' + Date.now();
+            let loadedExcel = false;
+            let dateFromTxt = '';
+
+            const dateFiles = ['./更新日期.txt', './date.txt'];
+            for (const path of dateFiles) {
+                try {
+                    const res = await fetch(encodeURI(path) + localBust, { cache: 'no-store' });
+                    if (res.ok) {
+                        const txt = (await res.text()).trim();
+                        const firstLine = txt.split(/\r?\n/).map(s => s.trim()).find(s => s && !s.startsWith('#'));
+                        if (firstLine) {
+                            dateFromTxt = firstLine;
+                            break;
+                        }
+                    }
+                } catch (e) {
+                    // ignore
+                }
+            }
+
+            if (typeof XLSX !== 'undefined') {
+                const excelCandidates = ['./NEW.xlsx', './NEW.xls', './new.xlsx', './new.xls'];
+                for (const path of excelCandidates) {
+                    try {
+                        const res = await fetch(path + localBust, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const buf = await res.arrayBuffer();
+                        const wb = XLSX.read(buf, { type: 'array' });
+                        const parsed = parseSchoolSummaryWorkbook(wb);
+                        if (parsed) {
+                            applyParsedStats(parsed);
+                            loadedExcel = true;
+                            break;
+                        }
+                    } catch (e) {
+                        // continue
+                    }
+                }
+            }
+
+            if (dateFromTxt) {
+                SCHOOL_STATS.updatedDate = dateFromTxt;
+            }
+
+            if (loadedExcel && badge) {
+                badge.textContent = '✓ 已自動同步 NEW 檔案';
+                badge.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * 解析 Google 雲端公開唯讀百分比表 CSV（格式：key,label,count,percent）
+         */
+        function applyPublicCsvStats(csvText) {
+            if (!csvText || !csvText.includes('updatedDate')) return false;
+            const lines = csvText.trim().split(/\r?\n/);
+            const parseCsvLine = (line) => {
+                const out = [];
+                let cur = '';
+                let inQuote = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') {
+                        if (inQuote && line[i + 1] === '"') { cur += '"'; i++; }
+                        else inQuote = !inQuote;
+                    } else if (ch === ',' && !inQuote) {
+                        out.push(cur.trim());
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
+                }
+                out.push(cur.trim());
+                return out;
+            };
+
+            let applied = false;
+            const byId = Object.fromEntries(SCHOOL_STATS.items.map(i => [i.id, i]));
+            for (let i = 1; i < lines.length; i++) {
+                const cols = parseCsvLine(lines[i]);
+                if (cols.length < 2) continue;
+                const key = cols[0];
+                if (key === 'updatedDate' && cols[1]) {
+                    SCHOOL_STATS.updatedDate = cols[1];
+                    applied = true;
+                } else if (key === 'teacherCount') {
+                    const n = Number(cols[2]);
+                    if (Number.isFinite(n) && n > 0) {
+                        SCHOOL_STATS.teacherCount = n;
+                        applied = true;
+                    }
+                } else if (byId[key]) {
+                    const cnt = Number(cols[2]);
+                    const pct = Number(cols[3]);
+                    if (Number.isFinite(cnt)) byId[key].currentCount = cnt;
+                    if (Number.isFinite(pct)) byId[key].currentPercent = Math.round(pct);
+                    applied = true;
+                }
+            }
+            return applied;
+        }
+
+        /**
+         * 智慧解析總表（同時相容新北系統原始匯出格式與承辦人整理過欄位的格式）
+         */
+        function parseSchoolSummaryWorkbook(wb) {
+            const sheetName = wb.SheetNames.includes('總表') ? '總表' : wb.SheetNames[0];
+            const sheet = wb.Sheets[sheetName];
+            if (!sheet) return null;
+
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+            if (!rows || rows.length < 3) return null;
+
+            // 嘗試從 A1 擷取日期（例如「資料更新時間2026-12-23 11:32」或承辦人手打日期）
+            let cellDate = '';
+            const a1 = String((rows[0] && rows[0][0]) || '').trim();
+            const isoMatch = a1.match(/(\d{4}[-/.]\d{1,2}[-/.]\d{1,2})/);
+            const rocMatch = a1.match(/(\d{3}[-/.]\d{1,2}[-/.]\d{1,2})/);
+            if (isoMatch) cellDate = isoMatch[1];
+            else if (rocMatch) cellDate = rocMatch[1];
+
+            // 尋找表頭列（包含「學年度」與「教師數」的那一列）
+            let headerIdx = -1;
+            for (let i = 0; i < Math.min(rows.length, 6); i++) {
+                const joined = rows[i].map(c => String(c)).join('|');
+                if (joined.includes('學年度') && joined.includes('教師數')) {
+                    headerIdx = i;
+                    break;
+                }
+            }
+            if (headerIdx === -1) return null;
+
+            const headers = rows[headerIdx].map(c => String(c).replace(/\s+/g, ''));
+            const colOf = (fn) => headers.findIndex(fn);
+
+            const idxYear = colOf(h => h.includes('學年度'));
+            const idxTeachers = colOf(h => h.includes('教師數'));
+            const idxA1Cnt = colOf(h => h.includes('A1(人數)'));
+            const idxA1Pct = colOf(h => h.includes('A1(%)'));
+            const idxA2Cnt = colOf(h => h.includes('A2(人數)') && !h.includes('&'));
+            const idxA2Pct = colOf(h => h.includes('A2(%)') && !h.includes('&'));
+            const idxA3Cnt = colOf(h => h.includes('A3(人數)'));
+            const idxA3Pct = colOf(h => h.includes('A3(%)'));
+            const idx2030Cnt = colOf(h => h.includes('種子教師必修(人數)') && !h.includes('&'));
+            const idx2030Pct = colOf(h => h.includes('種子教師必修(%)') && !h.includes('&'));
+            const idxB3Cnt = colOf(h => h.includes('B3(人數)'));
+            const idxB3Pct = colOf(h => h.includes('B3(%)'));
+            const idxB51Cnt = colOf(h => h.includes('B5-1') && h.includes('(人數)'));
+            const idxB51Pct = colOf(h => h.includes('B5-1') && h.includes('(%)'));
+
+            if (idxYear === -1 || idxTeachers === -1) return null;
+
+            // 找到「115」學年度那一列（優先取最後一筆 115 或第一筆有效 115）
+            let targetRow = null;
+            for (let r = headerIdx + 1; r < rows.length; r++) {
+                const yearVal = String(rows[r][idxYear] || '').trim();
+                if (yearVal === '115') {
+                    targetRow = rows[r];
+                    break;
+                }
+            }
+            if (!targetRow) return null;
+
+            const toNum = (v) => {
+                const n = Number(String(v).replace(/[^\d.-]/g, ''));
+                return Number.isFinite(n) ? n : null;
+            };
+            const toPct = (v) => {
+                if (v === '' || v === null || v === undefined) return null;
+                if (typeof v === 'number') {
+                    return v <= 1 && v > 0 ? Math.round(v * 100) : Math.round(v);
+                }
+                const s = String(v).trim();
+                const n = parseFloat(s.replace('%', ''));
+                if (!Number.isFinite(n)) return null;
+                return Math.round(n);
+            };
+
+            return {
+                updatedDate: cellDate,
+                teacherCount: toNum(targetRow[idxTeachers]),
+                metrics: {
+                    'a1': { count: idxA1Cnt >= 0 ? toNum(targetRow[idxA1Cnt]) : null, pct: idxA1Pct >= 0 ? toPct(targetRow[idxA1Pct]) : null },
+                    'a2': { count: idxA2Cnt >= 0 ? toNum(targetRow[idxA2Cnt]) : null, pct: idxA2Pct >= 0 ? toPct(targetRow[idxA2Pct]) : null },
+                    'a3': { count: idxA3Cnt >= 0 ? toNum(targetRow[idxA3Cnt]) : null, pct: idxA3Pct >= 0 ? toPct(targetRow[idxA3Pct]) : null },
+                    'ntpc-2030': { count: idx2030Cnt >= 0 ? toNum(targetRow[idx2030Cnt]) : null, pct: idx2030Pct >= 0 ? toPct(targetRow[idx2030Pct]) : null },
+                    'b3': { count: idxB3Cnt >= 0 ? toNum(targetRow[idxB3Cnt]) : null, pct: idxB3Pct >= 0 ? toPct(targetRow[idxB3Pct]) : null },
+                    'b5-1': { count: idxB51Cnt >= 0 ? toNum(targetRow[idxB51Cnt]) : null, pct: idxB51Pct >= 0 ? toPct(targetRow[idxB51Pct]) : null }
+                }
+            };
+        }
+
+        function applyParsedStats(parsed) {
+            if (parsed.updatedDate) SCHOOL_STATS.updatedDate = parsed.updatedDate;
+            if (parsed.teacherCount && parsed.teacherCount > 0) {
+                SCHOOL_STATS.teacherCount = parsed.teacherCount;
+            }
+            SCHOOL_STATS.items.forEach(item => {
+                const m = parsed.metrics[item.id];
+                if (!m) return;
+                if (m.count !== null) item.currentCount = m.count;
+                if (m.pct !== null) item.currentPercent = m.pct;
+            });
+        }
 
         function loadSavedProgress() {
             try {
@@ -926,13 +1031,13 @@
         }
 
         function renderHeaderStats() {
+            const heroDateEl = document.getElementById('hero-updated-date');
             const dateEl = document.getElementById('stats-updated-date');
             const teacherEl = document.getElementById('stats-teacher-count');
-            const openClassEl = document.getElementById('stats-open-classes');
 
+            if (heroDateEl) heroDateEl.textContent = SCHOOL_STATS.updatedDate;
             if (dateEl) dateEl.textContent = SCHOOL_STATS.updatedDate;
             if (teacherEl) teacherEl.textContent = SCHOOL_STATS.teacherCount;
-            if (openClassEl) openClassEl.textContent = SCHOOL_STATS.openClassCount;
 
             document.querySelectorAll('.stats-date-short').forEach(el => {
                 el.textContent = SCHOOL_STATS.updatedDate;
@@ -945,6 +1050,15 @@
             if (curA3 && byId['a3']) curA3.textContent = `${byId['a3'].currentPercent}%`;
             if (curB51 && byId['b5-1']) curB51.textContent = `${byId['b5-1'].currentPercent}%`;
             if (curB3 && byId['b3']) curB3.textContent = `${byId['b3'].currentPercent}%`;
+
+            // 同步更新「區塊二」各課程卡片上的「目前 X% → 目標 Y%」徽章
+            document.querySelectorAll('[data-course-pill]').forEach(el => {
+                const id = el.getAttribute('data-course-pill');
+                const item = byId[id];
+                if (item) {
+                    el.textContent = `目前 ${item.currentPercent}% → 目標 ${item.targetLabel}`;
+                }
+            });
         }
 
         function renderKpiCards() {
@@ -963,38 +1077,38 @@
 
                 let statusBadge = '';
                 if (isMet) {
-                    statusBadge = `<span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">🎉 已達標！</span>`;
+                    statusBadge = `<span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">🎉 已達標！</span>`;
                 } else if (item.priority === 'focus') {
-                    statusBadge = `<span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-700">🔥 重點衝刺｜還差 ${gapPercent}%（約 ${gapPeople} 人）</span>`;
+                    statusBadge = `<span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700">🔥 重點衝刺｜還差 ${gapPercent}%（約 ${gapPeople} 人）</span>`;
                 } else {
                     statusBadge = `<span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">💪 快達標囉｜還差 ${gapPercent}%（約 ${gapPeople} 人）</span>`;
                 }
 
                 const card = document.createElement('div');
-                card.className = `cute-card rounded-3xl p-5 sm:p-6 border-2 transition-all print-break-inside ${
+                card.className = `bg-white rounded-3xl p-5 sm:p-6 border-2 transition-all print-break-inside ${
                     isChecked
                         ? 'border-emerald-300 bg-emerald-50/50 shadow-sm'
                         : (item.priority === 'focus'
-                            ? 'border-rose-200 hover:border-rose-300 shadow-md shadow-rose-100/60'
-                            : 'border-orange-100 hover:border-orange-300 shadow-sm hover:shadow-md')
+                            ? 'border-rose-300 hover:border-rose-400 shadow-md'
+                            : 'border-rose-100 hover:border-rose-300 shadow-sm hover:shadow-md')
                 }`;
 
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-3 mb-3.5">
                         <label class="flex items-start gap-3 cursor-pointer select-none">
                             <input type="checkbox" data-id="${item.id}" ${isChecked ? 'checked' : ''}
-                                class="mt-1 w-5 h-5 rounded-md border-orange-300 text-emerald-500 focus:ring-emerald-400 cursor-pointer shrink-0">
+                                class="mt-1 w-5 h-5 rounded-md border-rose-300 text-emerald-500 focus:ring-emerald-400 cursor-pointer shrink-0">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-black px-2.5 py-0.5 rounded-full border ${item.badgeBg}">${item.emoji} ${item.code}</span>
-                                    <h3 class="font-black text-stone-800 text-base sm:text-lg ${isChecked ? 'line-through text-stone-400' : ''}">${item.title}</h3>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${item.badgeBg}">${item.emoji} ${item.code}</span>
+                                    <h3 class="font-bold text-stone-800 text-base sm:text-lg ${isChecked ? 'line-through text-stone-400' : ''}">${item.title}</h3>
                                 </div>
                                 <p class="text-xs sm:text-sm text-stone-500 mt-1">${item.audience}</p>
                             </div>
                         </label>
                         <div class="text-right shrink-0">
                             <div class="text-xs text-stone-400 font-bold">目前 / 目標</div>
-                            <div class="text-xl font-black text-stone-800 leading-tight">
+                            <div class="text-xl font-bold text-stone-800 leading-tight">
                                 <span class="${isMet ? 'text-emerald-600' : (item.priority === 'focus' ? 'text-rose-600' : 'text-orange-600')}">${item.currentPercent}%</span>
                                 <span class="text-stone-400 font-bold text-xs sm:text-sm"> / ${item.targetLabel}</span>
                             </div>
@@ -1002,18 +1116,18 @@
                     </div>
 
                     <!-- 圓潤加粗雙層進度條 + 目標位置標記 -->
-                    <div class="relative w-full bg-orange-100/70 rounded-full h-4 overflow-visible mb-4">
+                    <div class="relative w-full bg-rose-100/70 rounded-full h-4 overflow-visible mb-4">
                         <div class="progress-bar-fill bg-gradient-to-r ${item.barGradient} h-4 rounded-full shadow-sm" style="width: 0%" data-target-width="${Math.min(100, Math.max(4, item.currentPercent))}%"></div>
                         ${item.targetPercent < 100 ? `
                         <div class="absolute -top-1 w-1 h-6 bg-stone-700 rounded-full shadow-sm" style="left: ${item.targetPercent}%" title="115年目標線 ${item.targetPercent}%"></div>
                         ` : ''}
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-orange-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-rose-100">
                         ${statusBadge}
-                        <div class="no-print flex items-center gap-2 text-xs sm:text-sm font-black">
+                        <div class="no-print flex items-center gap-2 text-xs sm:text-sm font-bold">
                             <a href="${item.courseUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 transition">
-                                去上課
+                                ${item.courseBtnLabel}
                             </a>
                             ${item.uploadCode ? `
                             <button type="button" data-upload-category="${item.uploadCode}" class="upload-trigger px-3 py-1 rounded-full bg-rose-500 hover:bg-rose-600 text-white transition cursor-pointer">
@@ -1033,15 +1147,15 @@
 
                     const titleEl = card.querySelector('h3');
                     if (e.target.checked) {
-                        card.classList.remove('border-rose-200', 'hover:border-rose-300', 'border-orange-100', 'hover:border-orange-300');
+                        card.classList.remove('border-rose-300', 'hover:border-rose-400', 'border-rose-100', 'hover:border-rose-300');
                         card.classList.add('border-emerald-300', 'bg-emerald-50/50');
                         titleEl.classList.add('line-through', 'text-stone-400');
                     } else {
                         card.classList.remove('border-emerald-300', 'bg-emerald-50/50');
                         if (item.priority === 'focus') {
-                            card.classList.add('border-rose-200', 'hover:border-rose-300');
+                            card.classList.add('border-rose-300', 'hover:border-rose-400');
                         } else {
-                            card.classList.add('border-orange-100', 'hover:border-orange-300');
+                            card.classList.add('border-rose-100', 'hover:border-rose-300');
                         }
                         titleEl.classList.remove('line-through', 'text-stone-400');
                     }
@@ -1101,8 +1215,24 @@
             }
         }
 
+        function handleCheckStatusClick() {
+            const baseUrl = (UPLOAD_WEBAPP_URL || '').trim();
+            if (baseUrl) {
+                const sep = baseUrl.includes('?') ? '&' : '?';
+                window.open(`${baseUrl}${sep}mode=check`, '_blank', 'noopener,noreferrer');
+            } else {
+                handleUploadClick('');
+            }
+        }
+
         function initEvents() {
             document.addEventListener('click', e => {
+                const checkBtn = e.target.closest('.check-status-trigger');
+                if (checkBtn) {
+                    e.preventDefault();
+                    handleCheckStatusClick();
+                    return;
+                }
                 const btn = e.target.closest('.upload-trigger');
                 if (btn) {
                     e.preventDefault();
@@ -1136,11 +1266,15 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHeaderStats();
-            renderKpiCards();
+        document.addEventListener('DOMContentLoaded', async () => {
             initAccordions();
             initEvents();
+            // 先渲染預設畫面避免空白，再背景自動同步「更新日期.txt」與「NEW.xls / NEW.xlsx」
+            renderHeaderStats();
+            renderKpiCards();
+            await tryAutoLoadExternalData();
+            renderHeaderStats();
+            renderKpiCards();
         });
     </script>
 </body>
