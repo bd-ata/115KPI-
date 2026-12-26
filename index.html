@@ -68,8 +68,15 @@
             overflow: hidden;
         }
         .accordion-content.open {
-            max-height: 1800px;
+            max-height: 2600px;
             opacity: 1;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
         /* 重要按鈕動畫：略為上下浮動 ＋ 柔和發光 */
@@ -118,24 +125,26 @@
                 <span>數位學習 KPI</span>
             </a>
 
-            <!-- 與各區塊同色 1 對 1 呼應：紅 → 藍綠 → 藍 → 紫 -->
-            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto text-xs sm:text-sm font-bold py-1">
-                <a href="#quick-guide" class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 whitespace-nowrap transition">
-                    💡 3 步驟
-                </a>
-                <a href="#kpi-dashboard" class="px-3 py-1.5 rounded-full bg-teal-100 hover:bg-teal-200 text-teal-800 border border-teal-300 whitespace-nowrap transition">
-                    📊 全校進度
-                </a>
-                <a href="#courses-upload" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 whitespace-nowrap transition">
-                    🎓 課程＆上傳
-                </a>
-                <a href="#guides" class="px-3 py-1.5 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300 whitespace-nowrap transition">
-                    📖 操作教學
-                </a>
-                <a href="#security-training" class="px-3 py-1.5 rounded-full bg-mocha-100 hover:bg-mocha-200 text-mocha-800 border border-mocha-300 whitespace-nowrap transition">
-                    🛡️ 資安研習
-                </a>
-                <button type="button" class="check-status-trigger ml-1 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white shadow-sm whitespace-nowrap transition cursor-pointer">
+            <!-- 與各區塊同色 1 對 1 呼應：紅 → 藍綠 → 藍 → 紫 → 奶茶；右側固定「查我缺哪門」按鈕避免手機版捲出畫面 -->
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <div class="no-scrollbar flex items-center gap-1.5 sm:gap-2 overflow-x-auto text-xs sm:text-sm font-bold py-1 min-w-0">
+                    <a href="#quick-guide" class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 whitespace-nowrap transition">
+                        💡 3 步驟
+                    </a>
+                    <a href="#kpi-dashboard" class="px-3 py-1.5 rounded-full bg-teal-100 hover:bg-teal-200 text-teal-800 border border-teal-300 whitespace-nowrap transition">
+                        📊 全校進度
+                    </a>
+                    <a href="#courses-upload" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 whitespace-nowrap transition">
+                        🎓 課程＆上傳
+                    </a>
+                    <a href="#guides" class="px-3 py-1.5 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300 whitespace-nowrap transition">
+                        📖 操作教學
+                    </a>
+                    <a href="#security-training" class="px-3 py-1.5 rounded-full bg-mocha-100 hover:bg-mocha-200 text-mocha-800 border border-mocha-300 whitespace-nowrap transition">
+                        🛡️ 資安研習
+                    </a>
+                </div>
+                <button type="button" class="check-status-trigger shrink-0 ml-1 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap transition cursor-pointer">
                     🔍 查我缺哪門
                 </button>
             </div>
@@ -780,7 +789,7 @@
 
                 <!-- 4 個切換分頁按鈕 -->
                 <div class="px-5 sm:px-6 pt-4 pb-2 flex flex-wrap gap-2 border-b border-mocha-100 bg-mocha-50/40" role="tablist">
-                    <button type="button" data-guide-tab="moocs" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-mocha-700 text-white border-mocha-700 shadow-sm">
+                    <button type="button" data-guide-tab="moocs" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-mocha-700 hover:bg-mocha-800 text-white border-mocha-700 shadow-sm">
                         🎓 磨課師登入＆載 PDF
                     </button>
                     <button type="button" data-guide-tab="elearn" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-mocha-800 border-mocha-200 hover:bg-mocha-100">
@@ -1825,10 +1834,12 @@
                 tabBtns.forEach(btn => {
                     const isActive = btn.getAttribute('data-guide-tab') === tabName;
                     btn.classList.toggle('bg-mocha-700', isActive);
+                    btn.classList.toggle('hover:bg-mocha-800', isActive);
                     btn.classList.toggle('text-white', isActive);
                     btn.classList.toggle('border-mocha-700', isActive);
                     btn.classList.toggle('shadow-sm', isActive);
                     btn.classList.toggle('bg-white', !isActive);
+                    btn.classList.toggle('hover:bg-mocha-100', !isActive);
                     btn.classList.toggle('text-mocha-800', !isActive);
                     btn.classList.toggle('border-mocha-200', !isActive);
                 });
