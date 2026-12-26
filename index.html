@@ -699,14 +699,20 @@
                 </div>
             </div>
 
-            <!-- 兩大推薦修課平台卡片（統一奶茶可可色系深淺） -->
+            <!-- 兩大推薦修課平台卡片（統一奶茶可可色系深淺，簡潔版） -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- 平台 1：教育部磨課師 -->
                 <div class="bg-white rounded-3xl border-2 border-mocha-200 p-6 shadow-sm flex flex-col justify-between gap-4">
                     <div class="space-y-2.5">
-                        <div class="flex items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-mocha-700 text-white">平台一</span>
-                            <h3 class="font-bold text-mocha-900 text-lg">教育部磨課師+ 平臺</h3>
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-mocha-700 text-white">平台一</span>
+                                <h3 class="font-bold text-mocha-900 text-lg">教育部磨課師+ 平臺</h3>
+                            </div>
+                            <a href="#cert-upload-guide" data-open-guide-tab="moocs"
+                               class="guide-jump-trigger inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold transition cursor-pointer">
+                                <span>🔑 登入方式圖解</span>
+                            </a>
                         </div>
                         <p class="text-sm text-stone-600 leading-relaxed">
                             使用<strong>教育雲端帳號／縣市帳號（新北 OpenID）</strong>登入 → 上方點選<strong class="text-mocha-800">「依類別」</strong>→ <strong class="text-mocha-800">「資訊工程」</strong>→ <strong class="text-mocha-800">「資訊安全」</strong>。
@@ -716,10 +722,16 @@
                             <div>• [資通安全] 數位之盾：資安應用實務</div>
                         </div>
                     </div>
-                    <a href="https://moocs.moe.edu.tw/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-mocha-50 hover:bg-mocha-100 text-mocha-800 border-2 border-mocha-300 text-sm font-bold transition">
-                        <span>🎓 前往教育部磨課師平臺</span>
-                    </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <a href="https://moocs.moe.edu.tw/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-mocha-50 hover:bg-mocha-100 text-mocha-800 border-2 border-mocha-300 text-sm font-bold transition">
+                            <span>🎓 前往磨課師平臺</span>
+                        </a>
+                        <a href="#cert-upload-guide" data-open-guide-tab="moocs"
+                           class="guide-jump-trigger inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-mocha-50 text-mocha-800 border-2 border-mocha-200 text-sm font-bold transition">
+                            <span>📖 怎麼下載證明？</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 平台 2：e 等公務園+ -->
@@ -739,10 +751,417 @@
                             <div>• 智慧財產局 115 年度個人資料保護教育訓練</div>
                         </div>
                     </div>
-                    <a href="https://elearn.hrd.gov.tw/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-mocha-50 hover:bg-mocha-100 text-mocha-800 border-2 border-mocha-300 text-sm font-bold transition">
-                        <span>💻 前往 e 等公務園+ 平臺</span>
-                    </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <a href="https://elearn.hrd.gov.tw/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-mocha-50 hover:bg-mocha-100 text-mocha-800 border-2 border-mocha-300 text-sm font-bold transition">
+                            <span>💻 前往 e等公務園+</span>
+                        </a>
+                        <a href="#cert-upload-guide" data-open-guide-tab="elearn"
+                           class="guide-jump-trigger inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-mocha-50 text-mocha-800 border-2 border-mocha-200 text-sm font-bold transition">
+                            <span>📖 怎麼下載證書？</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 新增：證書下載 ＆ 電腦截圖 1 分鐘圖解教學（100% 單檔免外掛圖） -->
+            <!-- ============================================================ -->
+            <div id="cert-upload-guide" class="scroll-mt-20 bg-white rounded-3xl border-2 border-mocha-300 shadow-sm overflow-hidden">
+                <div class="bg-mocha-100/80 px-5 sm:px-6 py-4 border-b-2 border-mocha-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold text-mocha-700">📖 圖解防呆指南｜照著紅框點 3 下就完成</div>
+                        <h3 class="font-bold text-mocha-900 text-lg sm:text-xl mt-0.5">不會下載 PDF 或截圖？1 分鐘圖解教學</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-mocha-300 text-mocha-800 text-xs font-bold self-start sm:self-auto">
+                        📄 請上傳原始 PDF 或清晰電腦截圖（📵 勿用手機翻拍）
+                    </span>
+                </div>
+
+                <!-- 4 個切換分頁按鈕 -->
+                <div class="px-5 sm:px-6 pt-4 pb-2 flex flex-wrap gap-2 border-b border-mocha-100 bg-mocha-50/40" role="tablist">
+                    <button type="button" data-guide-tab="moocs" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-mocha-700 text-white border-mocha-700 shadow-sm">
+                        🎓 磨課師登入＆載 PDF
+                    </button>
+                    <button type="button" data-guide-tab="elearn" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-mocha-800 border-mocha-200 hover:bg-mocha-100">
+                        💻 e等公務園載 PDF
+                    </button>
+                    <button type="button" data-guide-tab="check" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-mocha-800 border-mocha-200 hover:bg-mocha-100">
+                        ✅ 合格 vs NG 範例
+                    </button>
+                    <button type="button" data-guide-tab="screenshot" class="guide-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-mocha-800 border-mocha-200 hover:bg-mocha-100">
+                        🖥️ 電腦截圖＆多堂課教學
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6">
+                    <!-- 分頁 1（預設顯示）：🎓 教育部磨課師+ 完整圖解（100% 還原實機畫面，免外掛圖片！） -->
+                    <div data-guide-panel="moocs" class="guide-tab-panel space-y-6">
+                        <!-- Step 0：登入方式 3 步驟（還原官方登入圖說） -->
+                        <div class="rounded-2xl border-2 border-mocha-200 bg-mocha-50/50 p-4 sm:p-5 space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="font-bold text-mocha-900 text-sm sm:text-base">🔑 一、登入方式（務必用「縣市帳號 → 新北市」登入，才會同步教師時數！）</div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">校務行政系統帳密</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 text-xs">
+                                <!-- 登入步驟 1 -->
+                                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
+                                    <div class="bg-[#0e6c8e] text-white px-3 py-2 font-bold flex items-center justify-between">
+                                        <span>我要登入</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px]">步驟 ①</span>
+                                    </div>
+                                    <div class="p-3 space-y-2 flex-1">
+                                        <div class="rounded-xl border-2 border-rose-600 bg-rose-50/60 p-2.5 flex items-start gap-2 relative">
+                                            <span class="w-7 h-7 rounded-full bg-[#00a0e9] text-white font-bold inline-flex items-center justify-center shrink-0 text-[11px]">雲</span>
+                                            <div class="leading-snug">
+                                                <div class="font-bold text-stone-900">使用教育雲端帳號或縣市帳號登入</div>
+                                                <div class="text-[10px] text-rose-600 font-bold mt-0.5">★ 教師研習時數務必選這個！</div>
+                                            </div>
+                                        </div>
+                                        <div class="rounded-xl border border-stone-200 bg-stone-50 p-2 text-stone-400">使用教育雲一般帳號登入</div>
+                                        <div class="rounded-xl border border-stone-200 bg-stone-50 p-2 text-stone-400">使用 TANetRoaming 登入</div>
+                                    </div>
+                                </div>
+
+                                <!-- 登入步驟 2 -->
+                                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
+                                    <div class="bg-[#4fb3d9] text-white px-3 py-2 font-bold flex items-center justify-between">
+                                        <span>教育雲端帳號登入</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px]">步驟 ②</span>
+                                    </div>
+                                    <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
+                                        <div class="space-y-1.5 opacity-60">
+                                            <div class="rounded border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-stone-400 flex justify-between">
+                                                <span>請輸入帳號</span><span>@sso.edu.tw</span>
+                                            </div>
+                                            <div class="rounded border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-stone-400">請輸入密碼</div>
+                                            <div class="text-center text-[11px] text-stone-400">── 或（不用打上面，直接點下方！）──</div>
+                                        </div>
+                                        <div class="rounded-xl border-2 border-rose-600 p-1 bg-rose-50/70">
+                                            <div class="w-full py-2 rounded-lg bg-[#c95b53] text-white font-bold text-center shadow-sm">
+                                                👉 使用縣市帳號登入
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 登入步驟 3 -->
+                                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
+                                    <div class="bg-stone-100 text-stone-800 px-3 py-2 font-bold border-b border-stone-200 flex items-center justify-between">
+                                        <span>縣市帳號登入</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px]">步驟 ③</span>
+                                    </div>
+                                    <div class="p-3 space-y-2.5 flex-1 flex flex-col justify-between">
+                                        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                                            <div class="rounded-lg border border-stone-200 py-2 text-stone-400 bg-stone-50">基隆市</div>
+                                            <div class="rounded-lg border border-stone-200 py-2 text-stone-400 bg-stone-50">臺北市</div>
+                                            <div class="rounded-lg border-2 border-rose-600 py-2 bg-amber-100 text-rose-700 font-bold shadow-sm ring-2 ring-rose-200">⭐ 新北市</div>
+                                            <div class="rounded-lg border border-stone-200 py-2 text-stone-400 bg-stone-50">桃園市</div>
+                                            <div class="rounded-lg border border-stone-200 py-2 text-stone-400 bg-stone-50">新竹縣</div>
+                                            <div class="rounded-lg border border-stone-200 py-2 text-stone-400 bg-stone-50">臺中市</div>
+                                        </div>
+                                        <div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[11px] text-amber-900 font-bold">
+                                            點選「新北市」→ 輸入新北校務行政系統帳密即可！
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 1 & Step 2：完課後下載學習證明 PDF（100% 還原實機下拉選單與課程表格） -->
+                        <div class="space-y-4">
+                            <div class="font-bold text-mocha-900 text-sm sm:text-base">📥 二、完課後怎麼下載「學習證明 PDF」？（照著實際畫面點 2 下！）</div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                                <!-- 實機還原 1：右上角深青藍下拉選單 -->
+                                <div class="lg:col-span-4 rounded-2xl border-2 border-mocha-200 bg-white p-4 flex flex-col justify-between gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-7 h-7 rounded-full bg-mocha-700 text-white font-bold text-xs inline-flex items-center justify-center shrink-0">1</span>
+                                        <div class="font-bold text-mocha-900 text-sm">點右上角姓名 →「我修的課」</div>
+                                    </div>
+
+                                    <!-- 精準還原磨課師深青藍選單 (#0e6c8e) -->
+                                    <div class="mx-auto w-full max-w-[210px] rounded-2xl bg-[#0e6c8e] text-white shadow-md overflow-hidden text-sm">
+                                        <div class="px-4 py-3 flex items-center justify-between border-b border-white/15 font-bold">
+                                            <span class="inline-flex items-center gap-2">
+                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                                                <span>王**</span>
+                                            </span>
+                                            <span>⌄</span>
+                                        </div>
+                                        <div class="p-2 space-y-1">
+                                            <div class="px-3 py-2.5 rounded-xl bg-white/15 border-2 border-rose-400 ring-2 ring-rose-500/70 flex items-center justify-between font-bold">
+                                                <span class="inline-flex items-center gap-2">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a3 3 0 110 6 3 3 0 010-6zm-9 9.5c2.8 0 6.2 1 8.2 2.4V21c-2-1.4-5.4-2.4-8.2-2.4v-6.1zm18 0v6.1c-2.8 0-6.2 1-8.2 2.4v-6.1c2-1.4 5.4-2.4 8.2-2.4z"/></svg>
+                                                    <span>我修的課</span>
+                                                </span>
+                                                <span class="text-xs px-1.5 py-0.5 rounded bg-rose-600 text-white">點我</span>
+                                            </div>
+                                            <div class="px-3 py-2 flex items-center gap-2 text-white/75 text-xs">
+                                                <span>🪪</span><span>個人資料</span>
+                                            </div>
+                                            <div class="px-3 py-2 flex items-center gap-2 text-white/75 text-xs">
+                                                <span>↪</span><span>登出</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="text-xs text-stone-600 leading-relaxed">
+                                        登入後點網頁右上角您的姓名（如「王**」），展開藍綠色選單後點<strong>「我修的課」</strong>。
+                                    </p>
+                                </div>
+
+                                <!-- 實機還原 2：深靛紫表頭課程表格（紅「進行中」vs 綠「通過」＋藍色下載圖示！） -->
+                                <div class="lg:col-span-8 rounded-2xl border-2 border-mocha-200 bg-white p-4 flex flex-col justify-between gap-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-7 h-7 rounded-full bg-mocha-700 text-white font-bold text-xs inline-flex items-center justify-center shrink-0">2</span>
+                                            <div class="font-bold text-mocha-900 text-sm">確認變綠色「通過」→ 點右側藍色下載圖示（⬇）</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 精準還原磨課師「我修的課」表格 -->
+                                    <div class="overflow-x-auto rounded-xl border border-stone-200 shadow-sm">
+                                        <table class="w-full text-center text-xs border-collapse min-w-[490px]">
+                                            <thead>
+                                                <tr class="bg-[#3e3b89] text-white font-bold">
+                                                    <th class="py-2.5 px-2.5 text-left">課程名稱</th>
+                                                    <th class="py-2.5 px-2">認證時數</th>
+                                                    <th class="py-2.5 px-2">學習狀態</th>
+                                                    <th class="py-2.5 px-2">申請退選</th>
+                                                    <th class="py-2.5 px-2.5 bg-[#2e2b6b]">學習證明</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-stone-200 bg-white">
+                                                <!-- 尚未通過列 -->
+                                                <tr class="text-stone-600">
+                                                    <td class="py-3 px-2.5 text-left font-medium">[數位教學] B5-1 生成式AI...</td>
+                                                    <td class="py-3 px-2 font-bold">3</td>
+                                                    <td class="py-3 px-2">
+                                                        <span class="inline-block px-2.5 py-1 rounded border border-rose-300 bg-rose-50 text-rose-700 font-bold">進行中 ⌄</span>
+                                                    </td>
+                                                    <td class="py-3 px-2">
+                                                        <span class="inline-block px-2.5 py-1 rounded border border-rose-300 bg-rose-50 text-rose-600">退選</span>
+                                                    </td>
+                                                    <td class="py-3 px-2.5">
+                                                        <span class="text-[11px] text-stone-400">（空白：未通過無按鈕）</span>
+                                                    </td>
+                                                </tr>
+                                                <!-- 已通過列（高亮！） -->
+                                                <tr class="bg-emerald-50/40">
+                                                    <td class="py-3 px-2.5 text-left font-bold text-stone-900">[資通安全] 數位之盾：資安應用實務</td>
+                                                    <td class="py-3 px-2 font-bold text-stone-900">3</td>
+                                                    <td class="py-3 px-2">
+                                                        <span class="inline-block px-2.5 py-1 rounded border border-lime-500 bg-lime-50 text-lime-700 font-bold">通過 ⌄</span>
+                                                    </td>
+                                                    <td class="py-3 px-2">
+                                                        <span class="inline-block px-2 py-0.5 rounded border border-lime-500 bg-lime-50 text-lime-700 text-[11px] leading-tight">已通過<br>不可退選</span>
+                                                    </td>
+                                                    <td class="py-3 px-2.5">
+                                                        <div class="inline-flex flex-col items-center gap-1">
+                                                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg border-2 border-rose-600 bg-rose-50 text-[#0e6c8e] shadow-sm ring-2 ring-rose-200" title="下載學習證明 PDF">
+                                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
+                                                            </span>
+                                                            <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold whitespace-nowrap">點此載 PDF</span>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                                        <div class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-rose-900">
+                                            <strong>❓ 為什麼「學習證明」那一格是空白？</strong><br>
+                                            因為左邊還是紅色「<strong>進行中</strong>」！請確認影片看滿且完成測驗，變成綠色「<strong>通過</strong>」就會出現藍色下載圖示。
+                                        </div>
+                                        <div class="rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 text-sky-900">
+                                            <strong>📂 下載完 PDF 找不到存在哪裡？</strong><br>
+                                            點本網頁上傳表單選檔時，視窗左邊點<strong>「下載（Downloads）」</strong>，排第一個就是剛剛載好的 PDF！
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分頁 2：💻 e等公務園+ 下載 PDF 證書 3 步驟 -->
+                    <div data-guide-panel="elearn" class="guide-tab-panel hidden space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-white p-4 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-mocha-600 text-white font-bold text-xs inline-flex items-center justify-center shrink-0">1</span>
+                                    <div class="font-bold text-mocha-900 text-sm">個人專區 → 學習紀錄</div>
+                                </div>
+                                <div class="rounded-xl bg-stone-100 border border-stone-200 p-3 text-xs space-y-2">
+                                    <div class="flex items-center gap-1.5 bg-teal-700 text-white px-2.5 py-1.5 rounded-lg">
+                                        <span class="font-bold">e等公務園+</span>
+                                        <span class="ml-auto px-2 py-0.5 rounded bg-rose-500 font-bold">個人專區</span>
+                                    </div>
+                                    <div class="bg-white rounded-lg border border-stone-200 p-2 space-y-1">
+                                        <div class="text-stone-400">進行中課程</div>
+                                        <div class="px-2 py-1 rounded bg-rose-50 border-2 border-rose-500 text-rose-700 font-bold">👉 學習紀錄</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-600 leading-relaxed">用我的 e 政府登入後，點上方<strong>「個人專區」</strong>，再點左側<strong>「學習紀錄」</strong>。</p>
+                            </div>
+
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-white p-4 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-mocha-600 text-white font-bold text-xs inline-flex items-center justify-center shrink-0">2</span>
+                                    <div class="font-bold text-mocha-900 text-sm">點「列印證書」並複選課程</div>
+                                </div>
+                                <div class="rounded-xl bg-stone-100 border border-stone-200 p-3 text-xs space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-stone-500 font-bold">年度：115（2026）</span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-50 border-2 border-rose-500 text-rose-700 font-bold">🖨️ 列印證書</span>
+                                    </div>
+                                    <div class="bg-white rounded-lg border border-stone-200 p-2 space-y-1 text-[11px]">
+                                        <div class="text-emerald-700 font-bold">☑ 【資安通識】個資保護實戰 (1h)</div>
+                                        <div class="text-emerald-700 font-bold">☑ 【資安通識】資訊安全入門 (1h)</div>
+                                        <div class="text-emerald-700 font-bold">☑ 智慧財產局個資教育訓練 (1h)</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-600 leading-relaxed">超方便！點<strong>「列印證書」</strong>後，可以<strong>一次勾選多門課</strong>（例如 3 門 1 小時），系統會自動合併成同一張 3 小時 PDF！</p>
+                            </div>
+
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-white p-4 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-mocha-600 text-white font-bold text-xs inline-flex items-center justify-center shrink-0">3</span>
+                                    <div class="font-bold text-mocha-900 text-sm">點「產生證書」下載並上傳</div>
+                                </div>
+                                <div class="rounded-xl bg-stone-100 border border-stone-200 p-3 text-xs space-y-2">
+                                    <div class="bg-white rounded-lg border border-stone-200 p-2.5 text-center space-y-1.5">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-rose-50 border-2 border-rose-500 text-rose-700 font-bold">📥 產生證書（PDF）</span>
+                                        <div class="text-[11px] text-stone-500">檔案會自動存到「下載」資料夾</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-stone-600 leading-relaxed">點右上角<strong>「產生證書」</strong>即可存檔上傳！（小提醒：若勾選含身分證字號會讓 PDF 加密，請勿勾選或改用電腦截圖，資訊組才打得開喔！）</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分頁 3：✅ 合格 vs ❌ NG 範例（高擬真紅框標註證書卡） -->
+                    <div data-guide-panel="check" class="guide-tab-panel hidden space-y-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- 左側：合格證書模擬示意圖（標出 4 大必備紅框） -->
+                            <div class="lg:col-span-7 rounded-2xl border-2 border-emerald-300 bg-emerald-50/40 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">✅ 合格範例：證書上只要看得到這 4 格就過關！</span>
+                                </div>
+
+                                <!-- 擬真學習證明卡片 -->
+                                <div class="bg-white rounded-2xl border-2 border-stone-300 p-4 sm:p-5 shadow-sm relative space-y-3">
+                                    <div class="text-center border-b border-stone-200 pb-2">
+                                        <div class="text-xs text-stone-400 font-bold tracking-widest">研 習 學 習 證 明 （示 意 圖）</div>
+                                        <div class="text-base sm:text-lg font-bold text-stone-800 mt-0.5">結業／通過學習證明</div>
+                                    </div>
+
+                                    <div class="space-y-2.5 text-sm">
+                                        <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-rose-500 bg-rose-50/50 px-3 py-2">
+                                            <div>
+                                                <span class="text-xs text-stone-500 font-bold">學員姓名：</span>
+                                                <strong class="text-stone-900">王小明</strong>
+                                            </div>
+                                            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold shrink-0">① 要有姓名</span>
+                                        </div>
+
+                                        <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-rose-500 bg-rose-50/50 px-3 py-2">
+                                            <div>
+                                                <span class="text-xs text-stone-500 font-bold">課程名稱：</span>
+                                                <strong class="text-stone-900">[資通安全] 數位之盾：資安應用實務</strong>
+                                            </div>
+                                            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold shrink-0">② 課程名稱</span>
+                                        </div>
+
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-rose-500 bg-rose-50/50 px-3 py-2">
+                                                <div>
+                                                    <div class="text-[11px] text-stone-500 font-bold">通過日期</div>
+                                                    <strong class="text-stone-900 text-xs sm:text-sm">2026/12/20</strong>
+                                                </div>
+                                                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold shrink-0">③ 115/8/1後</span>
+                                            </div>
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-rose-500 bg-rose-50/50 px-3 py-2">
+                                                <div>
+                                                    <div class="text-[11px] text-stone-500 font-bold">學習狀態／時數</div>
+                                                    <strong class="text-emerald-700 text-xs sm:text-sm">通過・3 小時</strong>
+                                                </div>
+                                                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold shrink-0">④ 通過＋3h</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-emerald-900 font-bold">
+                                    💡 請優先上傳平台下載的「原始 PDF」或清晰的「電腦截圖」，只要這 4 個紅框都看得清楚就算合格！
+                                </p>
+                            </div>
+
+                            <!-- 右側：最常見 NG 地雷（明確拒收手機翻拍螢幕） -->
+                            <div class="lg:col-span-5 rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 sm:p-5 space-y-3">
+                                <div class="inline-block px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">❌ 最常見退件地雷（請避開！）</div>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700">
+                                    <li class="bg-white rounded-xl border border-rose-200 p-3 flex items-start gap-2.5">
+                                        <span class="text-base shrink-0">📵</span>
+                                        <div>
+                                            <div class="font-bold text-rose-800">NG 1：用手機翻拍電腦螢幕</div>
+                                            <div class="text-xs text-stone-600 mt-0.5">翻拍照片容易反光、歪斜或字跡模糊，稽核難以辨識；請下載原始 PDF 或用電腦截圖上傳。</div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-white rounded-xl border border-rose-200 p-3 flex items-start gap-2.5">
+                                        <span class="text-base shrink-0">🙈</span>
+                                        <div>
+                                            <div class="font-bold text-rose-800">NG 2：畫面上沒有「姓名」或「通過」</div>
+                                            <div class="text-xs text-stone-600 mt-0.5">只截了影片完成畫面，沒看到名字或還顯示紅色「進行中」，無法採計時數。</div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-white rounded-xl border border-rose-200 p-3 flex items-start gap-2.5">
+                                        <span class="text-base shrink-0">📅</span>
+                                        <div>
+                                            <div class="font-bold text-rose-800">NG 3：傳成去年度舊證書</div>
+                                            <div class="text-xs text-stone-600 mt-0.5">115 學年資安研習日期必須在 <strong>2026/08/01 ～ 2027/07/31</strong> 之間。</div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-white rounded-xl border border-rose-200 p-3 flex items-start gap-2.5">
+                                        <span class="text-base shrink-0">⏳</span>
+                                        <div>
+                                            <div class="font-bold text-rose-800">NG 4：只傳 1 小時（沒湊滿 3 小時）</div>
+                                            <div class="text-xs text-stone-600 mt-0.5">每堂 1 小時的課須修滿 3 堂並繳齊證明（e等公務園可直接複選合併成一張 PDF）。</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分頁 4：🖥️ 電腦截圖 ＆ 多堂課處理教學（不收手機翻拍） -->
+                    <div data-guide-panel="screenshot" class="guide-tab-panel hidden space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-mocha-50/40 p-4 space-y-2">
+                                <div class="text-2xl">⌨️</div>
+                                <div class="font-bold text-mocha-900 text-base">第 1 招｜Windows 電腦截圖</div>
+                                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                                    同時按鍵盤 <kbd class="px-2 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">Win</kbd> + <kbd class="px-2 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">Shift</kbd> + <kbd class="px-2 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">S</kbd>，拖曳框出「姓名＋課程名＋日期＋時數」→ 點右下角跳出的預覽圖按<strong>存檔</strong>，就能直接上傳！
+                                </p>
+                            </div>
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-mocha-50/40 p-4 space-y-2">
+                                <div class="text-2xl">📂</div>
+                                <div class="font-bold text-mocha-900 text-base">第 2 招｜PDF 下載後找不到？</div>
+                                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                                    點上傳表單選檔時，點視窗左側的<strong>「下載（Downloads）」</strong>資料夾，按修改日期排第一個就是剛載好的 PDF！Mac 電腦截圖則按 <kbd class="px-1.5 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">Cmd</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">Shift</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white border border-mocha-300 font-bold text-mocha-900">4</kbd>（會自動存桌面）。
+                                </p>
+                            </div>
+                            <div class="rounded-2xl border-2 border-mocha-200 bg-mocha-50/40 p-4 space-y-2">
+                                <div class="text-2xl">🧩</div>
+                                <div class="font-bold text-mocha-900 text-base">第 3 招｜分 3 堂課怎麼交？</div>
+                                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                                    <strong>不用把圖貼進 Word，也請勿用手機翻拍螢幕！</strong>e 等公務園可直接複選 3 堂課合併成 1 張 PDF；若是磨課師或多份檔案，透過表單分次上傳原始 PDF／電腦截圖即可！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1398,8 +1817,44 @@
             }
         }
 
+        function initGuideTabs() {
+            const tabBtns = document.querySelectorAll('.guide-tab-btn');
+            const panels = document.querySelectorAll('.guide-tab-panel');
+
+            const activateTab = (tabName) => {
+                tabBtns.forEach(btn => {
+                    const isActive = btn.getAttribute('data-guide-tab') === tabName;
+                    btn.classList.toggle('bg-mocha-700', isActive);
+                    btn.classList.toggle('text-white', isActive);
+                    btn.classList.toggle('border-mocha-700', isActive);
+                    btn.classList.toggle('shadow-sm', isActive);
+                    btn.classList.toggle('bg-white', !isActive);
+                    btn.classList.toggle('text-mocha-800', !isActive);
+                    btn.classList.toggle('border-mocha-200', !isActive);
+                });
+                panels.forEach(panel => {
+                    const isMatch = panel.getAttribute('data-guide-panel') === tabName;
+                    panel.classList.toggle('hidden', !isMatch);
+                });
+            };
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activateTab(btn.getAttribute('data-guide-tab'));
+                });
+            });
+
+            document.querySelectorAll('.guide-jump-trigger').forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetTab = link.getAttribute('data-open-guide-tab');
+                    if (targetTab) activateTab(targetTab);
+                });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
             initAccordions();
+            initGuideTabs();
             initEvents();
             initVisitCounter();
             renderHeaderStats();
